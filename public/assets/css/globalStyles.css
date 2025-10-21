@@ -1,0 +1,180 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* Definindo as cores de forma global */
+:root {
+    --default-blue: #006CB5;
+    --dark-blue: #003960;
+    --secondary-blue: #0B9DFF;
+    --light-blue: #60BFFF;
+    --gray-1: #EAECEE;
+    --light-gray: #FCFCFC;
+    --text-dark: #212529;
+    --alerta: #B5A300;
+    --sucesso: #6CB500;
+    --sucesso-dark: #447402;
+    --erro: #b54900;
+    --erro-dark: #632501;
+    --caption-yellow: #ffef7f;
+    --caption-blue: #68b6ff;
+    --caption-red: #ff9869;
+    --caption-pink: #f588b7;
+    --caption-gray: #b1b1b1;
+    --caption-purple: #aea1ff;
+    --caption-green: #b9ff7d;
+    --caption-brown: #e0a35d;
+
+    --caption-orange: #ffb347;
+    --caption-picton-blue: #4dc3ff;
+    --caption-mindaro: #BFD641;
+    --caption-coral: #ff7f7f;
+    --caption-aquamarine: #7fffd4;
+
+}
+
+.badge-primary {
+    background-color: var(--default-blue);
+}
+
+.badge-yellow {
+    background-color: var(--caption-yellow);
+}
+
+.badge-green {
+    background-color: var(--caption-green);
+}
+
+.badge-red {
+    background-color: var(--caption-red);
+}
+
+.badge-gray {
+    background-color: var(--caption-gray);
+}
+
+.badge-purple {
+    background-color: var(--caption-purple);
+}
+
+.badge-blue {
+    background-color: var(--caption-blue);
+}
+
+.badge-pink {
+    background-color: var(--caption-pink);
+}
+
+.badge-coral {
+    background-color: var(--caption-coral);
+}
+
+.badge-mindaro {
+    background-color: var(--caption-mindaro);
+}
+
+
+.badge-brown {
+    background-color: var(--caption-brown);
+}
+
+
+.badge-aquamarine {
+    background-color: var(--caption-aquamarine);
+}
+
+.badge-alerta {
+    background-color: var(--alerta);
+}
+
+body {
+    background-color: var(--gray-1);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 100vh;
+    height: auto;
+    padding-top: 69px;
+}
+@media (max-width: 1000px) {
+    body {
+        height: 100%;
+    }
+}
+
+
+/* Estilos das fontes INÍCIO*/
+h1 {
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 80px;
+}
+@media (max-width: 900px) {
+    h1 {
+        font-size: 48px;
+        font-weight: 700;
+        line-height: 64px;
+    }
+}
+
+h2 {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 64px;
+}
+@media (max-width: 900px) {
+    h2 {
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 48px;
+    }
+}
+
+h3 {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 48px;
+}
+@media (max-width: 900px) {
+    h3 {
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 40px;
+    }
+}
+
+h4 {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 40px;
+}
+@media (max-width: 900px) {
+    h4 {
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 32px;
+    }
+}
+
+h5 {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 32px;
+}
+@media (max-width: 900px) {
+    h5 {
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 24px;
+    }
+}
+
+
+/* .footer {
+    background-color: var();
+    margin-top: auto;
+} */

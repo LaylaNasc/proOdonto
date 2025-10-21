@@ -18,6 +18,7 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
+        'cpf',
         'email',
         'password',
     ];
@@ -43,5 +44,10 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function setCpfAttribute($value): void
+    {
+        $this->attributes['cpf'] = preg_replace('/\D+/', '', (string) $value);
     }
 }

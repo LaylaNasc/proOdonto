@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{{-- <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8">
@@ -169,4 +169,316 @@
             </div>
         </div>
     </body>
+</html> --}}
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pro-Odonto • Clínica Odontológica</title>
+
+  <!-- Fonte (opcional, mantém a do template Laravel) -->
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link href="https://fonts.bunny.net/css?family=figtree:400,600&display=swap" rel="stylesheet" />
+
+  <!-- Estilos básicos (leve, sem depender do Tailwind build) -->
+  <style>
+    :root{
+      --brand-600:#2c8bd1; /* combina com seu login */
+      --brand-700:#1a5a8d;
+      --ink:#0f172a;
+      --muted:#475569;
+      --bg:#f7fbff;
+      --card:#ffffff;
+      --ring:rgba(16,24,40,.08);
+      --shadow:0 10px 30px rgba(2,12,27,.08);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;font-family:Figtree,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1120px;margin:0 auto;padding:0 20px}
+    .btn{display:inline-flex;gap:.5rem;align-items:center;justify-content:center;border:0;border-radius:999px;padding:.9rem 1.25rem;font-weight:600;transition:.2s}
+    .btn--primary{background:linear-gradient(135deg,var(--brand-600),var(--brand-700));color:#fff;box-shadow:0 8px 20px rgba(44,139,209,.25)}
+    .btn--primary:hover{transform:translateY(-1px)}
+    .btn--ghost{border:1px solid rgba(2,12,27,.1);background:#fff}
+    .badge{display:inline-block;font-size:.78rem;padding:.25rem .6rem;border-radius:999px;background:rgba(44,139,209,.12);color:var(--brand-700);font-weight:600;border:1px solid rgba(44,139,209,.2)}
+    .grid{display:grid;gap:24px}
+    .grid--2{grid-template-columns:1fr; }
+    .grid--3{grid-template-columns:1fr; }
+    @media (min-width:768px){
+      .grid--2{grid-template-columns:1.1fr .9fr}
+      .grid--3{grid-template-columns:repeat(3,1fr)}
+      .only-mobile{display:none}
+    }
+    header.site{
+      position:sticky;top:0;z-index:40;background:#ffffffd9;backdrop-filter:saturate(180%) blur(10px);
+      border-bottom:1px solid rgba(2,12,27,.05)
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .logo{display:flex;gap:.6rem;align-items:center;font-weight:800;color:var(--brand-700);letter-spacing:.3px}
+    .logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand-600),var(--brand-700));display:grid;place-items:center;color:#fff;font-weight:800;box-shadow:0 8px 20px rgba(26,90,141,.25)}
+    .nav-actions{display:flex;gap:.6rem;align-items:center}
+    .hero{padding:56px 0 20px}
+    .hero-card{background:linear-gradient(140deg,#e9f5ff,#ffffff 35%);border:1px solid rgba(2,12,27,.05);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .hero-wrap{display:grid;gap:0;grid-template-columns:1fr}
+    .hero-media{background:linear-gradient(135deg,rgba(44,139,209,.12),rgba(26,90,141,.12));padding:28px}
+    .hero-media .mock{border-radius:14px;overflow:hidden;border:1px solid rgba(2,12,27,.06);box-shadow:0 12px 30px rgba(44,139,209,.15)}
+    .hero-copy{padding:28px}
+    .hero h1{font-size:clamp(1.8rem,2.6vw,2.6rem);line-height:1.15;margin:0 0 .6rem}
+    .hero p{color:var(--muted);margin:0 0 1.2rem}
+    .hero-cta{display:flex;gap:.6rem;flex-wrap:wrap}
+    .section{padding:56px 0}
+    .section h2{font-size:clamp(1.4rem,2vw,2rem);margin:0 0 8px}
+    .section p.lead{color:var(--muted);margin:0 0 24px}
+    .card{background:var(--card);border:1px solid rgba(2,12,27,.06);border-radius:14px;box-shadow:var(--shadow);padding:20px}
+    .card h3{margin:8px 0 6px;font-size:1.05rem}
+    .icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(44,139,209,.12);color:var(--brand-700);border:1px solid rgba(44,139,209,.18)}
+    .list{display:grid;gap:10px}
+    .list li{display:flex;gap:.6rem;align-items:flex-start}
+    .list li span{margin-top:.1rem}
+    .alt{background:linear-gradient(180deg,#f4faff,#fff)}
+    .pill{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .7rem;border-radius:999px;background:#fff;border:1px solid rgba(2,12,27,.08)}
+    .contact{display:grid;gap:18px}
+    .contact a{color:var(--brand-700);font-weight:600}
+    footer.site{padding:24px 0;color:#64748b;border-top:1px solid rgba(2,12,27,.06);background:#fff}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="site">
+    <div class="container nav">
+      <a href="{{ url('/') }}" class="logo" aria-label="Pro-Odonto - Início">
+        <span class="logo-mark">PO</span>
+        <span>Pro-Odonto</span>
+      </a>
+
+      <nav class="nav-actions">
+        <a href="#tratamentos" class="btn btn--ghost">Tratamentos</a>
+        <a href="#equipe" class="btn btn--ghost">Equipe</a>
+        <a href="#contato" class="btn btn--ghost">Contato</a>
+
+        @if (Route::has('login'))
+          @auth
+            <a href="{{ url('/dashboard') }}" class="btn btn--primary">Ir para o Painel</a>
+          @else
+            <a href="{{ route('login') }}" class="btn btn--primary" aria-label="Área do Dentista (login por CPF)">
+              Área do Dentista
+            </a>
+          @endauth
+        @endif
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-card">
+      <div class="hero-wrap">
+        <div class="hero-copy">
+          <span class="badge">Clínica Odontológica</span>
+          <h1>Sorrisos saudáveis, atendimento humano.</h1>
+          <p>
+            Na <strong>Pro-Odonto</strong> você encontra prevenção, estética e reabilitação com
+            tecnologia e uma equipe atenciosa. Pacientes têm informações claras; dentistas contam com
+            um sistema interno seguro para gestão de atendimentos.
+          </p>
+          <div class="hero-cta">
+            <a href="#contato" class="btn btn--primary">Agendar atendimento</a>
+            <a href="#sobre" class="btn btn--ghost">Conheça a clínica</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="mock">
+            <!-- imagem ilustrativa; substitua por uma foto da clínica -->
+            <img src="https://images.unsplash.com/photo-1588771930290-48fe07f45739?q=80&w=1600&auto=format&fit=crop"
+                 alt="Ambiente da clínica odontológica" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section class="section">
+    <div class="container">
+      <h2>Nossos diferenciais</h2>
+      <p class="lead">Eficiência clínica para pacientes, organização e produtividade para dentistas.</p>
+
+      <div class="grid grid--3">
+        <div class="card">
+          <div class="icon" aria-hidden="true">🦷</div>
+          <h3>Atendimento completo</h3>
+          <p>Do check-up ao tratamento, em um único lugar, com protocolos modernos e materiais de alto padrão.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🗂️</div>
+          <h3>Prontuário claro</h3>
+          <p>Explicamos cada etapa do seu cuidado. Transparência em planos, particular e autorizações.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🔒</div>
+          <h3>Sistema seguro</h3>
+          <p>Profissionais acessam a <em>Área do Dentista</em> com CPF para gerenciar pacientes e agenda com segurança.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre" class="section alt">
+    <div class="container grid grid--2">
+      <div>
+        <h2>Sobre a Pro-Odonto</h2>
+        <p class="lead">
+          Unimos acolhimento e tecnologia para oferecer uma experiência tranquila e resolutiva. Nossa equipe
+          é formada por profissionais atualizados em diversas especialidades.
+        </p>
+
+        <ul class="list" role="list">
+          <li><span>✅</span> Radiografia e documentação digital</li>
+          <li><span>✅</span> Materiais certificados e esterilização rígida</li>
+          <li><span>✅</span> Protocolos de prevenção e educação em saúde</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="pill" aria-hidden="true">📅 Segunda a Sábado</div>
+        <div style="height:10px"></div>
+        <div class="contact">
+          <div><strong>Endereço</strong><br/> Rua Exemplo, 123 – Salvador/BA</div>
+          <div><strong>Telefone</strong><br/> <a href="tel:+5571999999999">(71) 99999-9999</a></div>
+          <div><strong>WhatsApp</strong><br/> <a href="https://wa.me/5571999999999">Conversar agora</a></div>
+          <div><strong>E-mail</strong><br/> <a href="mailto:contato@pro-odonto.com.br">contato@pro-odonto.com.br</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRATAMENTOS -->
+  <section id="tratamentos" class="section">
+    <div class="container">
+      <h2>Tratamentos</h2>
+      <p class="lead">Cuidamos de todas as fases do seu sorriso.</p>
+
+      <div class="grid grid--3">
+        <div class="card">
+          <div class="icon" aria-hidden="true">🪥</div>
+          <h3>Clínico & Prevenção</h3>
+          <p>Limpeza, profilaxia, restaurações estéticas e orientação de cuidados diários.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🦷</div>
+          <h3>Endodontia</h3>
+          <p>Tratamento de canal com técnicas modernas e conforto do paciente em primeiro lugar.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">😃</div>
+          <h3>Estética</h3>
+          <p>Clareamento, facetas e reabilitação do sorriso de forma segura e previsível.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🪩</div>
+          <h3>Ortodontia</h3>
+          <p>Alinhadores e aparelhos com planejamento digital e acompanhamento próximo.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🧩</div>
+          <h3>Implantes & Prótese</h3>
+          <p>Reposição de dentes com integração óssea e próteses personalizadas.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">👶</div>
+          <h3>Odontopediatria</h3>
+          <p>Abordagem lúdica e preventiva para a saúde bucal das crianças.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPE -->
+  <section id="equipe" class="section alt">
+    <div class="container">
+      <h2>Nossa equipe</h2>
+      <p class="lead">Profissionais dedicados e em constante atualização.</p>
+
+      <div class="grid grid--3">
+        <div class="card">
+          <div class="icon" aria-hidden="true">👩‍⚕️</div>
+          <h3>Dra. Nome Sobrenome</h3>
+          <p>Ortodontia • CRO-BA 00000</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">👨‍⚕️</div>
+          <h3>Dr. Nome Sobrenome</h3>
+          <p>Implantodontia • CRO-BA 00000</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">👩‍⚕️</div>
+          <h3>Dra. Nome Sobrenome</h3>
+          <p>Clínico Geral & Estética • CRO-BA 00000</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERGUNTAS FREQUENTES -->
+  <section class="section">
+    <div class="container">
+      <h2>Perguntas frequentes</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Atendem convênios?</h3>
+          <p>Sim. Trabalhamos com plano odontológico e atendimentos particulares. Orientamos sobre autorizações quando necessário.</p>
+        </div>
+        <div class="card">
+          <h3>Como agendo?</h3>
+          <p>Fale com nossa equipe pelo WhatsApp ou telefone. Indicamos o profissional adequado e os próximos passos.</p>
+        </div>
+        <div class="card">
+          <h3>É possível orçamento?</h3>
+          <p>Realizamos avaliação e, se necessário, exames complementares para um plano de tratamento claro e personalizado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato" class="section alt">
+    <div class="container grid grid--2">
+      <div>
+        <h2>Agende seu atendimento</h2>
+        <p class="lead">Entre em contato pelos canais abaixo. Será um prazer atender você.</p>
+        <ul class="list" role="list">
+          <li><span>📍</span> Rua Exemplo, 123 – Salvador/BA</li>
+          <li><span>📞</span> <a href="tel:+5571999999999">(71) 99999-9999</a></li>
+          <li><span>💬</span> <a href="https://wa.me/5571999999999">WhatsApp: conversar agora</a></li>
+          <li><span>✉️</span> <a href="mailto:contato@pro-odonto.com.br">contato@pro-odonto.com.br</a></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="sr-only">Acesso do profissional</h3>
+        <p><strong>Área do Dentista</strong></p>
+        <p>Profissionais da clínica acessam o sistema interno com CPF.</p>
+        @if (Route::has('login'))
+          <a href="{{ route('login') }}" class="btn btn--primary" style="margin-top:10px">Entrar no sistema</a>
+        @endif
+      </div>
+    </div>
+  </section>
+
+  <footer class="site">
+    <div class="container" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+      <div>© {{ date('Y') }} Pro-Odonto. Todos os direitos reservados.</div>
+      <div>Feito com ❤ em Salvador-BA</div>
+    </div>
+  </footer>
+
+</body>
 </html>
