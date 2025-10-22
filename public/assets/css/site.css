@@ -1,0 +1,630 @@
+:root {
+    --brand-600: #2c8bd1;
+    /* combina com seu login */
+    --brand-700: #1a5a8d;
+    --ink: #0f172a;
+    --muted: #475569;
+    --bg: #f7fbff;
+    --card: #ffffff;
+    --ring: rgba(16, 24, 40, 0.08);
+    --shadow: 0 10px 30px rgba(2, 12, 27, 0.08);
+    --radius: 16px;
+    --logo-size: 52px;            /* mobile */
+    --logo-size-max: 72px;        /* desktop */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    font-family: Figtree, ui-sans-serif, system-ui, -apple-system, Segoe UI,
+        Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.btn {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 999px;
+    padding: 0.9rem 1.25rem;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn--primary {
+    background: linear-gradient(135deg, var(--brand-600), var(--brand-700));
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(44, 139, 209, 0.25);
+}
+
+.btn--primary:hover {
+    transform: translateY(-1px);
+}
+
+.btn--ghost {
+    border: 1px solid rgba(2, 12, 27, 0.1);
+    background: #fff;
+}
+
+.badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(44, 139, 209, 0.12);
+    color: var(--brand-700);
+    font-weight: 600;
+    border: 1px solid rgba(44, 139, 209, 0.2);
+}
+
+.grid {
+    display: grid;
+    gap: 24px;
+}
+
+.grid--2 {
+    grid-template-columns: 1fr;
+}
+
+.grid--3 {
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+    .grid--2 {
+        grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .grid--3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .only-mobile {
+        display: none;
+    }
+}
+
+header.site {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: #ffffffd9;
+    backdrop-filter: saturate(180%) blur(10px);
+    border-bottom: 1px solid rgba(2, 12, 27, 0.05);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+}
+
+/* .logo {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    font-weight: 800;
+    color: var(--brand-700);
+    letter-spacing: 0.3px;
+}
+
+.logo img {
+    width: clamp(28px, 5vw, 40px);
+    height: clamp(28px, 5vw, 40px);
+    aspect-ratio: 1/1;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+.logo-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--brand-600), var(--brand-700));
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(26, 90, 141, 0.25);
+} */
+
+.logo img{
+  width: clamp(calc(var(--logo-size) - 8px), 7vw, var(--logo-size-max));
+  height: clamp(calc(var(--logo-size) - 8px), 7vw, var(--logo-size-max));
+  aspect-ratio: 1/1;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+@media (min-width: 1024px){
+  :root{ --logo-size: 60px; --logo-size-max: 80px; } /* ainda maior em telas grandes */
+}
+
+.logo{ gap: .8rem; }
+.logo span{ font-size: clamp(1rem, 1.6vw, 1.25rem); line-height: 1; white-space: nowrap; }
+.nav-actions {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.hero {
+    padding: 56px 0 20px;
+}
+
+.hero-card {
+    background: linear-gradient(140deg, #e9f5ff, #ffffff 35%);
+    border: 1px solid rgba(2, 12, 27, 0.05);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.hero-wrap {
+    display: grid;
+    gap: 0;
+    grid-template-columns: 1fr;
+}
+
+.hero-media {
+    background: linear-gradient(
+        135deg,
+        rgba(44, 139, 209, 0.12),
+        rgba(26, 90, 141, 0.12)
+    );
+    padding: 28px;
+}
+
+.hero-media .mock {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(2, 12, 27, 0.06);
+    box-shadow: 0 12px 30px rgba(44, 139, 209, 0.15);
+}
+
+.hero-copy {
+    padding: 28px;
+}
+
+.hero h1 {
+    font-size: clamp(1.8rem, 2.6vw, 2.6rem);
+    line-height: 1.15;
+    margin: 0 0 0.6rem;
+}
+
+.hero p {
+    color: var(--muted);
+    margin: 0 0 1.2rem;
+}
+
+.hero-cta {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.section {
+    padding: 56px 0;
+}
+
+.section h2 {
+    font-size: clamp(1.4rem, 2vw, 2rem);
+    margin: 0 0 8px;
+}
+
+.section p.lead {
+    color: var(--muted);
+    margin: 0 0 24px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid rgba(2, 12, 27, 0.06);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 20px;
+}
+
+.card h3 {
+    margin: 8px 0 6px;
+    font-size: 1.05rem;
+}
+
+.icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: rgba(44, 139, 209, 0.12);
+    color: var(--brand-700);
+    border: 1px solid rgba(44, 139, 209, 0.18);
+}
+
+.list {
+    display: grid;
+    gap: 10px;
+}
+
+.list li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+}
+
+.list li span {
+    margin-top: 0.1rem;
+}
+
+.alt {
+    background: linear-gradient(180deg, #f4faff, #fff);
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.7rem;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid rgba(2, 12, 27, 0.08);
+}
+
+.contact {
+    display: grid;
+    gap: 18px;
+}
+
+.contact a {
+    color: var(--brand-700);
+    font-weight: 600;
+}
+
+footer.site {
+    padding: 24px 0;
+    color: #64748b;
+    border-top: 1px solid rgba(2, 12, 27, 0.06);
+    background: #fff;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* sessão de diferencial */
+
+/* Card de diferencial com imagem de capa */
+.card--feature {
+  padding: 0;
+  overflow: hidden;
+}
+
+.card--feature .card-media {
+  /* ratio amigável para fotos horizontais */
+  aspect-ratio: 3 / 2;
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(2, 12, 27, .06);
+  background:
+    linear-gradient(135deg, rgba(44,139,209,.1), rgba(26,90,141,.08));
+}
+
+.card--feature .card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* recorte bonito sem distorcer */
+  display: block;
+}
+
+.card--feature .card-body {
+  padding: 16px 18px 18px;
+}
+
+.card--feature h3 {
+  margin: 6px 0 6px;
+  font-size: 1.06rem;
+}
+
+.card--feature p {
+  color: var(--muted);
+  margin: 0;
+}
+
+/* efeito sutil de hover só em desktop */
+@media (hover:hover) and (pointer:fine) {
+  .card--feature {
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .card--feature:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(2,12,27,.10);
+  }
+}
+ /*fim */
+
+/* sessão de tratamentos: reaproveita o estilo dos cards com imagem */
+.card--treatment { padding: 0; overflow: hidden; }
+.card--treatment .card-media {
+  aspect-ratio: 3 / 2;
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(2,12,27,.06);
+  background: linear-gradient(135deg, rgba(44,139,209,.08), rgba(26,90,141,.06));
+}
+.card--treatment .card-media img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.card--treatment .card-body { padding: 16px 18px 18px; }
+.card--treatment h3 { margin: 6px 0 6px; font-size: 1.06rem; }
+
+/* Trunca textos longos e oferece 'Saiba mais' */
+.truncate{
+  line-clamp: 2;
+  /* compatibilidade WebKit/Chromium/Firefox */
+  -webkit-line-clamp: 2;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+
+  overflow: hidden;
+  color: var(--muted);
+  margin: 0;
+}
+
+.more { margin-top: 8px; }
+.more > summary {
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  color: var(--brand-700);
+  padding: 4px 0;
+}
+.more > summary::-webkit-details-marker { display: none; }
+.more[open] > summary { opacity: .9; }
+.more p { color: var(--muted); margin: 6px 0 0; }
+
+/* hover sutil */
+@media (hover:hover) and (pointer:fine) {
+  .card--treatment { transition: transform .18s ease, box-shadow .18s ease; }
+  .card--treatment:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(2,12,27,.10); }
+}
+ /* fim */
+
+/* perguntas frequentes */
+
+/* Accordion */
+.accordion {
+  display: grid;
+  gap: 14px;
+}
+
+.accordion-item {
+  border: 1px solid rgba(2,12,27,.06);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.accordion-trigger {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.accordion-trigger h3 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.accordion-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: rgba(44,139,209,.12);
+  color: var(--brand-700);
+  border: 1px solid rgba(44,139,209,.18);
+  font-weight: 700;
+  transition: transform .2s ease;
+}
+
+.accordion-item[open] .accordion-icon {
+  transform: rotate(45deg); /* vira “+” em “x” */
+}
+
+.accordion-panel {
+  padding: 0 18px 16px 18px;
+  color: var(--muted);
+}
+
+/* foco acessível */
+.accordion-trigger:focus {
+  outline: 2px solid var(--brand-600);
+  outline-offset: 2px;
+}
+
+/* hover sutil em desktop */
+@media (hover:hover) and (pointer:fine) {
+  .accordion-item {
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .accordion-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(2,12,27,.10);
+  }
+}
+
+
+ /* fim */
+
+ /*  Convenios  */
+.convenios-grid {
+  --min: 140px; /* largura mínima de cada tile */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--min), 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.logo-tile {
+  background: var(--card);
+  border: 1px solid rgba(2,12,27,.06);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  /* mantém proporção estável independente do logo */
+  aspect-ratio: 3 / 2;
+  display: grid;
+  place-items: center;
+  padding: 12px;/* respiro para logos altos */
+}
+
+.logo-tile img {
+  /* normaliza logos de tamanhos variados sem distorcer */
+  max-width: 80%;
+  max-height: 70%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: grayscale(25%) contrast(1.05);
+  transition: transform .18s ease, filter .18s ease, opacity .18s ease;
+  opacity: .95;
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .logo-tile:hover img {
+    filter: none;
+    transform: scale(1.03);
+    opacity: 1;
+  }
+}
+
+.convenios-note {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+/* cards de dentistas */
+.doctor-grid {
+  /* grade fluida: 2–4 colunas conforme espaço */
+  --min: 240px;
+  grid-template-columns: repeat(auto-fit, minmax(var(--min), 1fr));
+}
+
+.card--doctor {
+  padding: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .card--doctor:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(2,12,27,.10);
+  }
+}
+
+.doctor-media {
+  margin: 0;
+  width: 100%;
+  /* opção A (avatar circular centralizado): */
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(44,139,209,.10), rgba(26,90,141,.08));
+  border-bottom: 1px solid rgba(2,12,27,.06);
+  padding: 18px;
+}
+
+.doctor-media img {
+  width: 100%;
+  height: 100%;
+  max-width: 320px;       /* evita imagens enormes em cards estreitos */
+  max-height: 320px;
+  border-radius: 50%;     /* avatar circular */
+  object-fit: cover;      /* recorte bonito */
+  display: block;
+}
+
+/* opção B (foto de capa retangular). Para usar, troque o CSS acima:
+.doctor-media { aspect-ratio: 4 / 3; padding: 0; }
+.doctor-media img { border-radius: 0; max-width: none; max-height: none; width: 100%; height: 100%; }
+*/
+
+.doctor-body {
+  padding: 16px 18px 18px;
+}
+
+.doctor-name {
+  margin: 4px 0 2px;
+  font-size: 1.06rem;
+}
+
+.doctor-cro {
+  margin: 0 0 8px;
+  font-weight: 600;
+  color: var(--brand-700);
+  font-size: .92rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tags li {
+  font-size: .8rem;
+  padding: .24rem .5rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid rgba(2,12,27,.08);
+  color: var(--muted);
+}

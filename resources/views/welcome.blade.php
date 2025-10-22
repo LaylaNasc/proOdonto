@@ -174,311 +174,1013 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pro-Odonto • Clínica Odontológica</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pro Odonto • Clínica Odontológica</title>
 
-  <!-- Fonte (opcional, mantém a do template Laravel) -->
-  <link rel="preconnect" href="https://fonts.bunny.net">
-  <link href="https://fonts.bunny.net/css?family=figtree:400,600&display=swap" rel="stylesheet" />
-
-  <!-- Estilos básicos (leve, sem depender do Tailwind build) -->
-  <style>
-    :root{
-      --brand-600:#2c8bd1; /* combina com seu login */
-      --brand-700:#1a5a8d;
-      --ink:#0f172a;
-      --muted:#475569;
-      --bg:#f7fbff;
-      --card:#ffffff;
-      --ring:rgba(16,24,40,.08);
-      --shadow:0 10px 30px rgba(2,12,27,.08);
-      --radius:16px;
-    }
-    *{box-sizing:border-box}
-    html,body{margin:0;font-family:Figtree,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-    a{color:inherit;text-decoration:none}
-    img{max-width:100%;display:block}
-    .container{max-width:1120px;margin:0 auto;padding:0 20px}
-    .btn{display:inline-flex;gap:.5rem;align-items:center;justify-content:center;border:0;border-radius:999px;padding:.9rem 1.25rem;font-weight:600;transition:.2s}
-    .btn--primary{background:linear-gradient(135deg,var(--brand-600),var(--brand-700));color:#fff;box-shadow:0 8px 20px rgba(44,139,209,.25)}
-    .btn--primary:hover{transform:translateY(-1px)}
-    .btn--ghost{border:1px solid rgba(2,12,27,.1);background:#fff}
-    .badge{display:inline-block;font-size:.78rem;padding:.25rem .6rem;border-radius:999px;background:rgba(44,139,209,.12);color:var(--brand-700);font-weight:600;border:1px solid rgba(44,139,209,.2)}
-    .grid{display:grid;gap:24px}
-    .grid--2{grid-template-columns:1fr; }
-    .grid--3{grid-template-columns:1fr; }
-    @media (min-width:768px){
-      .grid--2{grid-template-columns:1.1fr .9fr}
-      .grid--3{grid-template-columns:repeat(3,1fr)}
-      .only-mobile{display:none}
-    }
-    header.site{
-      position:sticky;top:0;z-index:40;background:#ffffffd9;backdrop-filter:saturate(180%) blur(10px);
-      border-bottom:1px solid rgba(2,12,27,.05)
-    }
-    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
-    .logo{display:flex;gap:.6rem;align-items:center;font-weight:800;color:var(--brand-700);letter-spacing:.3px}
-    .logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand-600),var(--brand-700));display:grid;place-items:center;color:#fff;font-weight:800;box-shadow:0 8px 20px rgba(26,90,141,.25)}
-    .nav-actions{display:flex;gap:.6rem;align-items:center}
-    .hero{padding:56px 0 20px}
-    .hero-card{background:linear-gradient(140deg,#e9f5ff,#ffffff 35%);border:1px solid rgba(2,12,27,.05);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-    .hero-wrap{display:grid;gap:0;grid-template-columns:1fr}
-    .hero-media{background:linear-gradient(135deg,rgba(44,139,209,.12),rgba(26,90,141,.12));padding:28px}
-    .hero-media .mock{border-radius:14px;overflow:hidden;border:1px solid rgba(2,12,27,.06);box-shadow:0 12px 30px rgba(44,139,209,.15)}
-    .hero-copy{padding:28px}
-    .hero h1{font-size:clamp(1.8rem,2.6vw,2.6rem);line-height:1.15;margin:0 0 .6rem}
-    .hero p{color:var(--muted);margin:0 0 1.2rem}
-    .hero-cta{display:flex;gap:.6rem;flex-wrap:wrap}
-    .section{padding:56px 0}
-    .section h2{font-size:clamp(1.4rem,2vw,2rem);margin:0 0 8px}
-    .section p.lead{color:var(--muted);margin:0 0 24px}
-    .card{background:var(--card);border:1px solid rgba(2,12,27,.06);border-radius:14px;box-shadow:var(--shadow);padding:20px}
-    .card h3{margin:8px 0 6px;font-size:1.05rem}
-    .icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(44,139,209,.12);color:var(--brand-700);border:1px solid rgba(44,139,209,.18)}
-    .list{display:grid;gap:10px}
-    .list li{display:flex;gap:.6rem;align-items:flex-start}
-    .list li span{margin-top:.1rem}
-    .alt{background:linear-gradient(180deg,#f4faff,#fff)}
-    .pill{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .7rem;border-radius:999px;background:#fff;border:1px solid rgba(2,12,27,.08)}
-    .contact{display:grid;gap:18px}
-    .contact a{color:var(--brand-700);font-weight:600}
-    footer.site{padding:24px 0;color:#64748b;border-top:1px solid rgba(2,12,27,.06);background:#fff}
-    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  </style>
+    <!-- Fonte (opcional, mantém a do template Laravel) -->
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=figtree:400,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/css/site.css">
 </head>
+
 <body>
 
-  <!-- NAV -->
-  <header class="site">
-    <div class="container nav">
-      <a href="{{ url('/') }}" class="logo" aria-label="Pro-Odonto - Início">
-        <span class="logo-mark">PO</span>
-        <span>Pro-Odonto</span>
-      </a>
-
-      <nav class="nav-actions">
-        <a href="#tratamentos" class="btn btn--ghost">Tratamentos</a>
-        <a href="#equipe" class="btn btn--ghost">Equipe</a>
-        <a href="#contato" class="btn btn--ghost">Contato</a>
-
-        @if (Route::has('login'))
-          @auth
-            <a href="{{ url('/dashboard') }}" class="btn btn--primary">Ir para o Painel</a>
-          @else
-            <a href="{{ route('login') }}" class="btn btn--primary" aria-label="Área do Dentista (login por CPF)">
-              Área do Dentista
+    <!-- NAV -->
+    <header class="site">
+        <div class="container nav">
+            <a href="{{ url('/') }}" class="logo" aria-label="Pro-Odonto - Início">
+                <img src="/assets/img/logoDEV.png" alt="Pro-Odonto" width="40" height="40" decoding="async"
+                    fetchpriority="high">
+                {{-- <span>Pro Odonto</span> --}}
             </a>
-          @endauth
-        @endif
-      </nav>
-    </div>
-  </header>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="container hero-card">
-      <div class="hero-wrap">
-        <div class="hero-copy">
-          <span class="badge">Clínica Odontológica</span>
-          <h1>Sorrisos saudáveis, atendimento humano.</h1>
-          <p>
-            Na <strong>Pro-Odonto</strong> você encontra prevenção, estética e reabilitação com
-            tecnologia e uma equipe atenciosa. Pacientes têm informações claras; dentistas contam com
-            um sistema interno seguro para gestão de atendimentos.
-          </p>
-          <div class="hero-cta">
-            <a href="#contato" class="btn btn--primary">Agendar atendimento</a>
-            <a href="#sobre" class="btn btn--ghost">Conheça a clínica</a>
-          </div>
-        </div>
+            <nav class="nav-actions">
+                <a href="#tratamentos" class="btn btn--ghost">Tratamentos</a>
+                <a href="#equipe" class="btn btn--ghost">Equipe</a>
+                <a href="#contato" class="btn btn--ghost">Contato</a>
+                <a href="#convenios" class="btn btn--ghost">Convênios</a>
 
-        <div class="hero-media">
-          <div class="mock">
-            <!-- imagem ilustrativa; substitua por uma foto da clínica -->
-            <img src="https://images.unsplash.com/photo-1588771930290-48fe07f45739?q=80&w=1600&auto=format&fit=crop"
-                 alt="Ambiente da clínica odontológica" />
-          </div>
+                @if (Route::has('login'))
+                    @auth
+                        <a href="{{ url('/dashboard') }}" class="btn btn--primary">Ir para o Painel</a>
+                    @else
+                        <a href="{{ route('login') }}" class="btn btn--primary"
+                            aria-label="Área do Dentista (login por CPF)">
+                            Área do Dentista
+                        </a>
+                    @endauth
+                @endif
+            </nav>
         </div>
-      </div>
-    </div>
-  </section>
+    </header>
 
-  <!-- DIFERENCIAIS -->
-  <section class="section">
-    <div class="container">
-      <h2>Nossos diferenciais</h2>
-      <p class="lead">Eficiência clínica para pacientes, organização e produtividade para dentistas.</p>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container hero-card">
+            <div class="hero-wrap">
+                <div class="hero-copy">
+                    <span class="badge">Clínica Odontológica</span>
+                    <h1>Sorrisos saudáveis, atendimento humano.</h1>
+                    <p>
+                        Na <strong>Pro Odonto</strong> você encontra prevenção, estética e reabilitação com
+                        tecnologia e uma equipe atenciosa. Pacientes têm informações claras; dentistas contam com
+                        um sistema interno seguro para gestão de atendimentos.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#contato" class="btn btn--primary">Agendar atendimento</a>
+                        <a href="#sobre" class="btn btn--ghost">Conheça a clínica</a>
+                    </div>
+                </div>
 
-      <div class="grid grid--3">
-        <div class="card">
-          <div class="icon" aria-hidden="true">🦷</div>
-          <h3>Atendimento completo</h3>
-          <p>Do check-up ao tratamento, em um único lugar, com protocolos modernos e materiais de alto padrão.</p>
+                <div class="hero-media">
+                    <div class="mock">
+                        <!-- imagem ilustrativa; substitua por uma foto da clínica -->
+                        <img src="/assets/img/consultorio.jpg" alt="Ambiente da clínica odontológica" />
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="card">
-          <div class="icon" aria-hidden="true">🗂️</div>
-          <h3>Prontuário claro</h3>
-          <p>Explicamos cada etapa do seu cuidado. Transparência em planos, particular e autorizações.</p>
-        </div>
-        <div class="card">
-          <div class="icon" aria-hidden="true">🔒</div>
-          <h3>Sistema seguro</h3>
-          <p>Profissionais acessam a <em>Área do Dentista</em> com CPF para gerenciar pacientes e agenda com segurança.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SOBRE -->
-  <section id="sobre" class="section alt">
-    <div class="container grid grid--2">
-      <div>
-        <h2>Sobre a Pro-Odonto</h2>
-        <p class="lead">
-          Unimos acolhimento e tecnologia para oferecer uma experiência tranquila e resolutiva. Nossa equipe
-          é formada por profissionais atualizados em diversas especialidades.
-        </p>
+    <!-- DIFERENCIAIS -->
+    <section class="section">
+        <div class="container">
+            <h2>Nossos diferenciais</h2>
+            <p class="lead">Eficiência clínica para pacientes, organização e produtividade para dentistas.</p>
 
-        <ul class="list" role="list">
-          <li><span>✅</span> Radiografia e documentação digital</li>
-          <li><span>✅</span> Materiais certificados e esterilização rígida</li>
-          <li><span>✅</span> Protocolos de prevenção e educação em saúde</li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="pill" aria-hidden="true">📅 Segunda a Sábado</div>
-        <div style="height:10px"></div>
-        <div class="contact">
-          <div><strong>Endereço</strong><br/> Rua Exemplo, 123 – Salvador/BA</div>
-          <div><strong>Telefone</strong><br/> <a href="tel:+5571999999999">(71) 99999-9999</a></div>
-          <div><strong>WhatsApp</strong><br/> <a href="https://wa.me/5571999999999">Conversar agora</a></div>
-          <div><strong>E-mail</strong><br/> <a href="mailto:contato@pro-odonto.com.br">contato@pro-odonto.com.br</a></div>
-        </div>
-      </div>
-    </div>
-  </section>
+            <div class="grid grid--3">
+                <article class="card card--feature">
+                    <div class="card-media">
+                        <img src="/assets/img/diferencial/atendimentoCompleto.jpg"
+                            alt="Atendimento odontológico completo" loading="lazy" decoding="async"
+                            sizes="(min-width: 768px) 33vw, 100vw" width="960" height="640">
+                    </div>
+                    <div class="card-body">
+                        <h3>Atendimento completo</h3>
+                        <p>Do check-up ao tratamento, em um único lugar, com protocolos modernos e materiais de alto
+                            padrão.</p>
+                    </div>
+                </article>
 
-  <!-- TRATAMENTOS -->
-  <section id="tratamentos" class="section">
-    <div class="container">
-      <h2>Tratamentos</h2>
-      <p class="lead">Cuidamos de todas as fases do seu sorriso.</p>
+                <article class="card card--feature">
+                    <div class="card-media">
+                        <img src="/assets/img/diferencial/prontuario.jpg" alt="Prontuário claro e organizado"
+                            loading="lazy" decoding="async" sizes="(min-width: 768px) 33vw, 100vw" width="960"
+                            height="640">
+                    </div>
+                    <div class="card-body">
+                        <h3>Prontuário claro</h3>
+                        <p>Explicamos cada etapa do seu cuidado. Transparência em planos, particular e autorizações.</p>
+                    </div>
+                </article>
 
-      <div class="grid grid--3">
-        <div class="card">
-          <div class="icon" aria-hidden="true">🪥</div>
-          <h3>Clínico & Prevenção</h3>
-          <p>Limpeza, profilaxia, restaurações estéticas e orientação de cuidados diários.</p>
+                <article class="card card--feature">
+                    <div class="card-media">
+                        <img src="/assets/img/diferencial/sistemaSeg.jpg" alt="Sistema seguro com acesso por CPF"
+                            loading="lazy" decoding="async" sizes="(min-width: 768px) 33vw, 100vw" width="960"
+                            height="640">
+                    </div>
+                    <div class="card-body">
+                        <h3>Sistema seguro</h3>
+                        <p>Profissionais acessam a <em>Área do Dentista</em> com CPF para gerenciar pacientes e agenda
+                            com segurança.</p>
+                    </div>
+                </article>
+            </div>
         </div>
-        <div class="card">
-          <div class="icon" aria-hidden="true">🦷</div>
-          <h3>Endodontia</h3>
-          <p>Tratamento de canal com técnicas modernas e conforto do paciente em primeiro lugar.</p>
-        </div>
-        <div class="card">
-          <div class="icon" aria-hidden="true">😃</div>
-          <h3>Estética</h3>
-          <p>Clareamento, facetas e reabilitação do sorriso de forma segura e previsível.</p>
-        </div>
-        <div class="card">
-          <div class="icon" aria-hidden="true">🪩</div>
-          <h3>Ortodontia</h3>
-          <p>Alinhadores e aparelhos com planejamento digital e acompanhamento próximo.</p>
-        </div>
-        <div class="card">
-          <div class="icon" aria-hidden="true">🧩</div>
-          <h3>Implantes & Prótese</h3>
-          <p>Reposição de dentes com integração óssea e próteses personalizadas.</p>
-        </div>
-        <div class="card">
-          <div class="icon" aria-hidden="true">👶</div>
-          <h3>Odontopediatria</h3>
-          <p>Abordagem lúdica e preventiva para a saúde bucal das crianças.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- EQUIPE -->
-  <section id="equipe" class="section alt">
-    <div class="container">
-      <h2>Nossa equipe</h2>
-      <p class="lead">Profissionais dedicados e em constante atualização.</p>
+    <!-- SOBRE -->
+    <section id="sobre" class="section alt">
+        <div class="container grid grid--2">
+            <div>
+                <h2>Sobre a Pro Odonto</h2>
+                <p class="lead">
+                    Unimos acolhimento e tecnologia para oferecer uma experiência tranquila e resolutiva. Nossa equipe
+                    é formada por profissionais atualizados em diversas especialidades.
+                </p>
 
-      <div class="grid grid--3">
-        <div class="card">
-          <div class="icon" aria-hidden="true">👩‍⚕️</div>
-          <h3>Dra. Nome Sobrenome</h3>
-          <p>Ortodontia • CRO-BA 00000</p>
+                <ul class="list" role="list">
+                    <li><span>✅</span> Clínico geral</li>
+                    <li><span>✅</span> Radiografia e documentação digital</li>
+                    <li><span>✅</span> Implantodonia (Implantes)</li>
+                    <li><span>✅</span> Prótese dentaria</li>
+                    <li><span>✅</span> Odontopediatria</li>
+                    <li><span>✅</span> Periodontia</li>
+                    <li><span>✅</span> Ortodontia</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="pill" aria-hidden="true">📅 Segunda a Sexta</div>
+                <div style="height:10px"></div>
+                <div class="contact">
+                    <div><strong>Endereço</strong><br /> Rua da Independência, 25 – Nazaré, Salvador-BA</div>
+                    <div><strong>Telefone</strong><br /> <a href="tel:+5571999999999">(71) 3033-3200</a></div>
+                    <div><strong>WhatsApp</strong><br /> <a href="https://wa.me/557199713200">Conversar agora</a></div>
+                    <div><strong>E-mail</strong><br /> <a
+                            href="mailto:contato@pro-odonto.com.br">contato@pro-odonto.com.br</a></div>
+                </div>
+            </div>
         </div>
-        <div class="card">
-          <div class="icon" aria-hidden="true">👨‍⚕️</div>
-          <h3>Dr. Nome Sobrenome</h3>
-          <p>Implantodontia • CRO-BA 00000</p>
-        </div>
-        <div class="card">
-          <div class="icon" aria-hidden="true">👩‍⚕️</div>
-          <h3>Dra. Nome Sobrenome</h3>
-          <p>Clínico Geral & Estética • CRO-BA 00000</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PERGUNTAS FREQUENTES -->
-  <section class="section">
-    <div class="container">
-      <h2>Perguntas frequentes</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Atendem convênios?</h3>
-          <p>Sim. Trabalhamos com plano odontológico e atendimentos particulares. Orientamos sobre autorizações quando necessário.</p>
-        </div>
-        <div class="card">
-          <h3>Como agendo?</h3>
-          <p>Fale com nossa equipe pelo WhatsApp ou telefone. Indicamos o profissional adequado e os próximos passos.</p>
-        </div>
-        <div class="card">
-          <h3>É possível orçamento?</h3>
-          <p>Realizamos avaliação e, se necessário, exames complementares para um plano de tratamento claro e personalizado.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    <!-- TRATAMENTOS -->
+    <section id="tratamentos" class="section">
+        <div class="container">
+            <h2>Tratamentos</h2>
+            <p class="lead">Cuidamos de todas as fases do seu sorriso.</p>
 
-  <!-- CONTATO -->
-  <section id="contato" class="section alt">
-    <div class="container grid grid--2">
-      <div>
-        <h2>Agende seu atendimento</h2>
-        <p class="lead">Entre em contato pelos canais abaixo. Será um prazer atender você.</p>
-        <ul class="list" role="list">
-          <li><span>📍</span> Rua Exemplo, 123 – Salvador/BA</li>
-          <li><span>📞</span> <a href="tel:+5571999999999">(71) 99999-9999</a></li>
-          <li><span>💬</span> <a href="https://wa.me/5571999999999">WhatsApp: conversar agora</a></li>
-          <li><span>✉️</span> <a href="mailto:contato@pro-odonto.com.br">contato@pro-odonto.com.br</a></li>
-        </ul>
-      </div>
+            <div class="grid grid--3">
+                <article class="card card--treatment">
+                    <div class="card-media">
+                        <img src="/assets/img/tratamentos/clinico.jpg" alt="Clínico e prevenção odontológica"
+                            loading="lazy" decoding="async" width="1000" height="667"
+                            sizes="(min-width:768px) 33vw, 100vw">
+                    </div>
+                    <div class="card-body">
+                        <h3>Clínico & Prevenção</h3>
+                        <p>Limpeza, profilaxia, restaurações estéticas e orientação diária de cuidados.</p>
+                    </div>
+                </article>
+                <article class="card card--treatment">
+                    <div class="card-media">
+                        <img src="/assets/img/tratamentos/radiografia.jpg" alt="Radiografia e documentação digital"
+                            loading="lazy" decoding="async" width="1000" height="667"
+                            sizes="(min-width:768px) 33vw, 100vw">
+                    </div>
+                    <div class="card-body">
+                        <h3>Radiografia & Documentação</h3>
+                        <p>Imagens digitais para diagnóstico preciso e planejamento seguro do seu tratamento.</p>
+                    </div>
+                </article>
+                <article class="card card--treatment">
+                    <div class="card-media">
+                        <img src="/assets/img/tratamentos/implante.jpg" alt="Implantodontia" loading="lazy"
+                            decoding="async" width="1000" height="667" sizes="(min-width:768px) 33vw, 100vw">
+                    </div>
+                    <div class="card-body">
+                        <h3>Implantodontia (Implantes)</h3>
+                        <p class="truncate">Implantes devolvem estética, segurança e mastigação com técnicas atuais e
+                            estrutura equipada.</p>
+                        <details class="more">
+                            <summary>Saiba mais</summary>
+                            <p>Os implantes substituem os dentes perdidos e podem melhorar autoestima, dicção e
+                                mastigação. Utilizamos protocolos modernos e materiais de alto padrão, com equipe
+                                especializada.</p>
+                        </details>
+                    </div>
+                </article>
+                <article class="card card--treatment">
+                    <div class="card-media">
+                        <img src="/assets/img/tratamentos/orto.jpg" alt="Ortodontia" loading="lazy" decoding="async"
+                            width="1000" height="667" sizes="(min-width:768px) 33vw, 100vw">
+                    </div>
+                    <div class="card-body">
+                        <h3>Ortodontia</h3>
+                        <p class="truncate">Correção de mordida e alinhamento dental para função e estética, em
+                            qualquer idade.</p>
+                        <details class="more">
+                            <summary>Saiba mais</summary>
+                            <p>Tratamentos voltados a prevenir, interceptar e corrigir más oclusões. Equipe experiente,
+                                técnicas atualizadas e acompanhamento digital do progresso.</p>
+                        </details>
+                    </div>
+                </article>
+                <article class="card card--treatment">
+                    <div class="card-media">
+                        <img src="/assets/img/tratamentos/periodontia.jpg" alt="Periodontia" loading="lazy"
+                            decoding="async" width="1000" height="667" sizes="(min-width:768px) 33vw, 100vw">
+                    </div>
+                    <div class="card-body">
+                        <h3>Periodontia</h3>
+                        <p>Prevenção e tratamento de gengiva e osso de suporte, mantendo dentes e sorrisos saudáveis.
+                        </p>
+                    </div>
+                </article>
+                <article class="card card--treatment">
+                    <div class="card-media">
+                        <img src="/assets/img/tratamentos/protese.jpg" alt="Prótese dentária" loading="lazy"
+                            decoding="async" width="1000" height="667" sizes="(min-width:768px) 33vw, 100vw">
+                    </div>
+                    <div class="card-body">
+                        <h3>Prótese</h3>
+                        <p class="truncate">Reabilitação estética e funcional com coroas, pontes e próteses
+                            personalizadas.</p>
+                        <details class="more">
+                            <summary>Saiba mais</summary>
+                            <p>Devolve estética, mastigação e fonética. Trabalhamos com materiais de alta performance e
+                                planejamento integrado.</p>
+                        </details>
+                    </div>
+                </article>
 
-      <div class="card">
-        <h3 class="sr-only">Acesso do profissional</h3>
-        <p><strong>Área do Dentista</strong></p>
-        <p>Profissionais da clínica acessam o sistema interno com CPF.</p>
-        @if (Route::has('login'))
-          <a href="{{ route('login') }}" class="btn btn--primary" style="margin-top:10px">Entrar no sistema</a>
-        @endif
-      </div>
-    </div>
-  </section>
+                <article class="card card--treatment">
+                    <div class="card-media">
+                        <img src="/assets/img/tratamentos/odontopediatria.jpg" alt="Odontopediatria" loading="lazy"
+                            decoding="async" width="1000" height="667" sizes="(min-width:768px) 33vw, 100vw">
+                    </div>
+                    <div class="card-body">
+                        <h3>Odontopediatria</h3>
+                        <p class="truncate">Cuidado especializado para crianças, bebês e gestantes, com foco em
+                            prevenção e acolhimento.</p>
+                        <details class="more">
+                            <summary>Saiba mais</summary>
+                            <p>Ambiente adaptado, linguagem lúdica e protocolos que reduzem ansiedade e constroem bons
+                                hábitos de higiene bucal.</p>
+                        </details>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
 
-  <footer class="site">
-    <div class="container" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;">
-      <div>© {{ date('Y') }} Pro-Odonto. Todos os direitos reservados.</div>
-      <div>Feito com ❤ em Salvador-BA</div>
-    </div>
-  </footer>
+    <!-- EQUIPE -->
+    <section id="equipe" class="section alt">
+        <div class="container">
+            <h2>Nossa equipe</h2>
+            <p class="lead">Profissionais dedicados e em constante atualização.</p>
+
+            <ul class="grid doctor-grid" aria-label="Equipe clínica">
+                <!-- Dra. Ana -->
+                <li class="card card--doctor">
+                    <figure class="doctor-media">
+                        <img src="/assets/img/equipe/ana-carolina.jpg" alt="Dra. Ana Carolina Souza Santana"
+                            loading="lazy" decoding="async" width="800" height="800">
+                    </figure>
+                    <div class="doctor-body">
+                        <h3 class="doctor-name">Dra. Ana Carolina Souza Santana</h3>
+                        <p class="doctor-cro">CRO-BA 00000</p>
+                        <ul class="tags">
+                            <li>Ortodontia</li>
+                            <li>Clínico Geral</li>
+                            <li>Periodontia</li>
+                            <li>Prótese</li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Dr. Raul -->
+                <li class="card card--doctor">
+                    <figure class="doctor-media">
+                        <img src="/assets/img/equipe/raul-peleteiro.jpg" alt="Dr. Raul Peleteiro Del Rio"
+                            loading="lazy" decoding="async" width="800" height="800">
+                    </figure>
+                    <div class="doctor-body">
+                        <h3 class="doctor-name">Dr. Raul Peleteiro Del Rio</h3>
+                        <p class="doctor-cro">CRO-BA 00000</p>
+                        <ul class="tags">
+                            <li>Implantodontia</li>
+                            <li>Prótese</li>
+                            <li>Periodontia</li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Dra. Fabielle -->
+                <li class="card card--doctor">
+                    <figure class="doctor-media">
+                        <img src="/assets/img/dentistas/fabielle.png" alt="Dra. Fabielle Cunha de Oliveira"
+                            loading="lazy" decoding="async" width="800" height="800">
+                    </figure>
+                    <div class="doctor-body">
+                        <h3 class="doctor-name">Dra. Fabielle Cunha de Oliveira</h3>
+                        <p class="doctor-cro">CRO-BA 00000</p>
+                        <ul class="tags">
+                            <li>Implantodontia</li>
+                            <li>Clínico Geral</li>
+                            <li>Periodontia</li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Dra. Lilian -->
+                <li class="card card--doctor">
+                    <figure class="doctor-media">
+                        <img src="/assets/img/equipe/lilian.jpg" alt="Dra. Lilian Alvarenga" loading="lazy"
+                            decoding="async" width="800" height="800">
+                    </figure>
+                    <div class="doctor-body">
+                        <h3 class="doctor-name">Dra. Lilian Alvarenga</h3>
+                        <p class="doctor-cro">CRO-BA 00000</p>
+                        <ul class="tags">
+                            <li>Clínico Geral</li>
+                            <li>Estética</li>
+                            <li>Periodontia</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="card card--doctor">
+                    <figure class="doctor-media">
+                        <img src="/assets/img/equipe/ana.jpg" alt="Dra. Ana Carolina Matos" loading="lazy"
+                            decoding="async" width="800" height="800">
+                    </figure>
+                    <div class="doctor-body">
+                        <h3 class="doctor-name">Dra. Ana Carolina Matos</h3>
+                        <p class="doctor-cro">CRO-BA 00000</p>
+                        <ul class="tags">
+                            <li>Clínico Geral</li>
+                            <li>Estética</li>
+                            <li>Periodontia</li>
+                            <li>Odontopediatria</li>
+                        </ul>
+                    </div>
+                </li>
+                  <li class="card card--doctor">
+                    <figure class="doctor-media">
+                        <img src="/assets/img/equipe/milena.jpg" alt="Dra. Milena" loading="lazy"
+                            decoding="async" width="800" height="800">
+                    </figure>
+                    <div class="doctor-body">
+                        <h3 class="doctor-name">Dra. Milena</h3>
+                        <p class="doctor-cro">CRO-BA 00000</p>
+                        <ul class="tags">
+                            <li>Ortodontia</li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+
+    <!-- PERGUNTAS FREQUENTES -->
+    <section id="faq" class="section">
+        <div class="container">
+            <h2>Perguntas frequentes</h2>
+
+            <div class="accordion">
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>Manual de cuidados pós-operatórios em Cirurgias Odontológicas</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p>Faça download do manual pelo link abaixo:</p>
+                        <p>
+                            <a class="btn btn--ghost" href="/assets/docs/manual-pos-operatorio.pdf" download>
+                                Manual de Cuidados Pós-Operatórios
+                            </a>
+                        </p>
+                    </div>
+                </details>
+
+                <!-- 2) Recomendações pós-clareamento -->
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>Recomendações pós-clareamento dentário</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <ul class="list">
+                            <p>Independentemente da técnica utilizada (clareamento caseiro supervisionado ou de
+                                consultório) é necessário seguir algumas orientações para a longevidade do resultado
+                                obtido. Deve-se evitar (pelo menos 1 semana após o claremaneto) alimentos e bebidas com
+                                corantes ou de cores fortes, porque o processo de oxigenação promove desmineralização do
+                                esmalte, assim ele fica pororso, apresentando-se como uma esponja, propenso a absorver
+                                pigmentos de alimentos, bebidas e do cigarro. O efeito do clareamento dental tem duração
+                                variada, mas na maioria das vezes a cor “satisfatória” pode ficar de um a três anos.
+                                Pessoas que fizerem uso de produtos com pigmentos necessitam de um tratamento de reforço
+                                a cada seis meses. Para pessoas que tem uma exposição menor às substâncias que causam
+                                manchas, esses retoques são menos frequentes. Além disso, uma higiene bucal completa
+                                poderá ajudar a manter seus dentes claros e saudáveis.
+                                Outro fato importante é a sensibilidade dentinária. Alguns pacientes podem apresentar
+                                sensibilidade durante ou após o tratamento. Às vezes a penetração do peróxido (um agente
+                                ativo do gel clareador) no tecido da polpa causa sua inflamação (a polpa é conhecida
+                                como “nervo” do dente). Ou ainda pode ocorrer a desidratação do dente por conta da sua
+                                exposição a uma temperatura elevada durante um longo período (procedimento comum do
+                                clareamento). Por isso um planejamento prévio é muito importante.</p>
+                            <p>Para ajudar a diminuir ou evitar a sensibilidade:</p>
+                            <li><span>•</span><span> Evite alimentos ácidos durante o clareamento. Durante qualquer
+                                    tratamento de clareamento, a fina camada de proteína que protege o dente é removida,
+                                    o esmalte fica exposto e vulnerável a certos alimentos. Modifique sua dieta
+                                    ligeiramente para evitar alimentos com o pH ácido durante seu tratamento.</span>
+                            </li>
+                            <li><span>•</span><span>Anti-inflamatórios como Ibuprofeno podem reduzir a sensibilidade. Se
+                                    tomado 1 hora antes do clareamento, podem reduzir a irritação e a sensibilidade. Mas
+                                    atenção, consulte seu médico antes de ingerir qualquer medicamento.</span></li>
+                            <li><span>•</span><span>Também é importante, caso seja um clareamento caseiro
+                                    supervisionado, seguir rigorosamente as orientações do dentista. Respeite as
+                                    instruções, a forma de aplicar e o tempo que o gel clareador deverá ficar em contato
+                                    com os dentes. Além disso, é importante que se enxague a boca com bastante água após
+                                    o clareamento. Como a maioria dos produtos clareadores são um pouco ácidos, enxaguar
+                                    a boca com bastante água ajuda a restabelecer o nível adequado do pH bucal, o que
+                                    auxilia na recuperação e diminuição da sensibilidade.</span></li>
+                            <p>E lembre-se, como em todo tratamento, é necessário um planejamento prévio, pois as
+                                restaurações e tratamentos protéticos antigos não são clareados. Portanto, se for
+                                realizar um tratamento de clareamento, é interessante também mudar as resinas antigas.
+                            </p>
+                        </ul>
+                    </div>
+                </details>
+
+                <!-- 3) Prevenir x remediar -->
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>Por que prevenir é melhor do que remediar?</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p>Essa é a palavra que todo ser humano deve ter em mente quando se pensa em saúde. O cuidado
+                            anual ou semestral com a saúde é essencial para todos e deve ser uma obrigação, nós temos
+                            que parar com a falta de tempo ou preguiça e realizar o check up seguindo as orientações dos
+                            médicos e dentistas.
+                            Isso é fruto, em parte, culpa de nós profissionais dentistas, falo isso, por ver a
+                            quantidade de pacientes chegarem até nós sem nunca ninguém ter explicado a eles o valor do
+                            check up periódico. Ou seja, o cliente termina o tratamento odontológico, o dentista não
+                            explica que ele tem que voltar para a manutenção do mesmo, e também nunca liga para avisar
+                            que esta na hora do retorno para o atendimento.
+                            Em outra parte, a culpa é do paciente, que apesar do dentista avisar da revisão, ligar para
+                            poder marcar, o paciente nunca retorna para a consulta de prevenção.</p>
+                        <p>A prevenção é melhor por 3 fatores básicos:</p>
+                        <ul class="list">
+                            <li><span>•</span><span>É mais barato</span></li>
+                            <li><span>•</span><span>Causa menos desconforto</span></li>
+                            <li><span>•</span><span>O tratamento é bem menor</span></li>
+                        </ul>
+                        <p>Esse questionamento é de fácil entendimento. Quando você realiza consultas de manutenção ou
+                            revisão nos espaços de tempo definidos pelo dentista, podemos detectar uma cárie inicial que
+                            se não fosse pela prevenção, iria aumentar de tamanho com o tempo.
+                            Com isso, ao invés de tratar uma cárie grande, com possibilidade de fazer canal, iremos
+                            tratar uma cárie pequena. Portanto, ficaria mais barato (não teríamos o tratamento
+                            endodôntico), seria feito em menos tempo (uma consulta apenas) e a dor e o desconforto seria
+                            bem menor.</p>
+                    </div>
+                </details>
+
+                <!-- 4) Clareamento enfraquece os dentes? -->
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>Clareamento enfraquece os dentes?</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p>O clareamento consiste em uma reação química. O gel clareador age no pigmento que ocasiona o
+                            escurecimento dental. Esse processo não é abrasivo e não afeta a estrutura dos dentes.</p>
+                    </div>
+                </details>
+
+                <!-- 5) Por que os dentes escurecem? -->
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>Por que os dentes escurecem?</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p>Existem muitos fatores que podem afetar a cor e a aparência dos dentes. Algumas pessoas já
+                            nascem com <strong>dentes amarelados</strong> naturalmente devido a uma predisposição
+                            genética. Os dentes
+                            também se tornarão mais amarelos e cinzentos com o passar dos anos.
+                            Existem vários fatores que provocam a alteração de cor nos dentes, deixando os
+                            <strong>dentes
+                                escuros e manchados</strong> com o passar do tempo. Estes podem ser divididos em duas
+                            categorias, ou
+                            fatores extrínsecos e intrínsecos. <br>
+                            Dentes com manchas extrínsecas, são afetados por substâncias que se acumulam na sua
+                            superfície, como resultado de anos do consumo de café, chá, mate, vinho tinto, refrigerantes
+                            cola, alguns sucos de frutas, alimentos altamente pigmentados e, claro, o uso do tabaco,
+                            tornando os dentes escuros e manchados. O acúmulo de cálculo dental, também conhecido como
+                            tártaro (película de bactérias que se calcificam), também tornará os dentes amarelados.
+                            Quando o consumo dessas substâncias for moderado, através da correta escovação dos dentes e
+                            o uso sistemático do fio dental as manchas superficiais dos dentes podem ser evitadas.
+                            Quando as manchas extrínsecas já estiverem instaladas, uma apropriada profilaxia oral,
+                            realizada pelo dentista, associada a técnicas de clareamento dental serão aplicadas.
+                            Dentes com manchas intrínsecas ocorrem quando o próprio dente desencadeia a sua
+                            descoloração, porém de dentro para fora. Quando a criança necessita da administração de
+                            certos antibiótico na mesma época em que os dentes permanentes estão em formação, há grande
+                            chance de que estes se combinem quimicamente, deixando a dentina profundamente impregnada.
+                            Com isso, desenvolvem dentes com uma coloração amarelo escuro, ou dentes com uma faixa
+                            amarronzada em torno de cada elemento afetado. <br>
+                            A ingestão excessiva de flúor durante a formação dos dentes pode resultar em fluorose, que é
+                            evidente a partir de pontos brancos ou amarronzados. <br>
+                            Além disso, o <strong>traumatismo ocorrido em um dente pode resultar em uma mudança de
+                                cor</strong> na
+                            profundidade deste de forma isolada, como resultado da lesão e sangramento interno da polpa
+                            dental, fazendo com que este se destoe dos demais.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- 6) Fluorose -->
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>O que é fluorose? E como evitá-la?</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p>Flúor é um mineral natural presente em muitas fontes de água do Brasil. Pesquisas mostram que
+                            o flúor não apenas reduz cárie em adultos e crianças, como também ajuda a reparar a cárie
+                            dentária em estágios iniciais, mesmo antes de ser visível. <br>
+                            Mas o excesso de ingestão de flúor durante as escovações também gera um problema conhecido
+                            como fluorose. A fluorose nada mais é do que é a intoxicação por ingestão em excesso de
+                            flúor, uma substância muito saudável se usada em contato com o dente, mas muito tóxica se
+                            ingerida. <br>
+                            A fluorose começa a atacar os dentes na infância, até os 10 anos, quando eles ainda estão em
+                            formação, escondidos sob a gengiva. Num primeiro estágio, aparecem linhas brancas
+                            percorrendo o dente no sentido horizontal. Numa segunda fase, as manchas se espalham e podem
+                            ficar amareladas.</p>
+                        <p>Mas, como saber se a quantidade de flúor que você e sua família ingerem está acima da
+                            recomendável? Para prevenir a fluorose, siga estas dicas:</p>
+                        <ul class="list">
+                            <li><span>•</span><span>Ensine a criança a cuspir a pasta depois de escovar os dentes e a
+                                    jamais
+                                    comê-la. Um hábito que parece estranho, mas que muitas crianças têm. A ingestão de
+                                    pasta
+                                    de dente é o que mais contribui para a fluorose.
+                                </span></li>
+                            <li><span>•</span><span>Enquanto a crianças não desenvolve o hábito de cuspir a pasta,
+                                    pode-se
+                                    usar creme dental infantil sem flúor. Mas como ele é importante para prevenção da
+                                    cárie,
+                                    o ideal é desenvolver esse hábito o quanto antes.</span></li>
+                            <li><span>•</span><span>Verifique se as aplicações de flúor na escola são realizadas por
+                                    dentistas.
+                                </span></li>
+                            <li><span>•</span><span>Faça um acompanhamento preventivo com um dentista. Não tenha
+                                    vergonha de
+                                    tirar dúvidas sobre escovação e sobre que produtos usar.</span></li>
+                            <li><span>•</span><span>Não se deve tomar suplementos de flúor, pois o mineral presente na
+                                    água
+                                    já é suficiente para o organismo. </span></li>
+                            <li><span>•</span><span>Por fim, o governo também precisa fazer sua parte, fiscalizando a
+                                    quantidade de flúor presente na água encanada.</span></li>
+                        </ul>
+                    </div>
+                </details>
+
+                <!-- 7) Higiene bucal correta -->
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>Como fazer a higiene bucal certa.</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p>Uma escovação adequada deve durar, no mínimo, dois minutos, isto é, 120 segundos! A
+                            maioria dos adultos não chegam nem próximo a este tempo. Para ter uma idéia do tempo
+                            necessário para uma boa escovação, use um relógio na próxima vez que escovar os dentes.
+                            <br>
+                            Escove-os com movimentos suaves e curtos, com especial atenção para a margem gengival,
+                            para os dentes posteriores, difíceis de alcançar e para as áreas situadas ao redor de
+                            restaurações e coroas.
+                        </p>
+                        <p>Concentre-se na limpeza de cada setor da boca, da seguinte maneira:</p>
+                        <ul class="list">
+                            <li><span>•</span><span>Segure a escova em um ângulo de 45 graus e escove com movimentos que
+                                    vão da gengiva à ponta dos dentes.</span></li>
+                            <li><span>•</span><span>Escove as superfícies internas dos dentes superiores e, depois, dos
+                                    inferiores.</span></li>
+                            <li><span>•</span><span>Em seguida, escove as superfícies de mastigação.</span></li>
+                            <li><span>•</span><span>Para ter hálito puro, escove também a língua, local onde muitas
+                                    bactérias ficam alojadas.</span></li>
+                        </ul>
+                        <p>A escova dental de cerdas macias é a melhor para a remoção da placa bacteriana e dos resíduos
+                            de alimentos. As escovas com cabeças menores também são mais adequadas, porque alcançam
+                            melhor todas regiões da boca, como, por exemplo, os dentes posteriores, mais difíceis de
+                            alcançar.</p>
+                        <p>Para o uso do fio dental, siga as instruções:</p>
+                        <ul class="list">
+                            <li><span>•</span><span>Puxe 18 a 24 cm de fio dental da caixa de fio dental.</span></li>
+                            <li><span>•</span><span>Amarre as extremidades do fio dental em seus dedos indicador e
+                                    médio.</span></li>
+                            <li><span>•</span><span>Segure o fio dental de forma apertada em volta de cada dente em
+                                    forma de ´´C``.</span></li>
+                            <li><span>•</span><span>Mova o fio dental de volta e para frente em um movimento de empurrar
+                                    e puxar, para cima e para baixo contra o lado de cada dente.</span></li>
+                        </ul>
+                        <p>O enxaguante bucal é coadjuvante da correta higienização, mas pode ajudar a retirar a placa
+                            bacteriana de lugares em que a escova e o fio não conseguem chegar. <br>
+                            Na sua primeira consulta, ensinamos e treinamos juntos, as técnicas de higiene bucal. Mas
+                            fique à vontade, para tirar qualquer dúvida ou dificuldade em qualquer momento do seu
+                            tratamento.</p>
+                    </div>
+                </details>
+
+                <!-- 8) Quando trocar a escova -->
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>Quando devo trocar minha escova de dentes?</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p>Troque sua escova de dentes a cada três meses ou quando perceber que ela começa a ficar
+                            desgastada e com cerdas abertas. Além disso, é muito importante trocar de escova depois de
+                            uma gripe ou resfriado para diminuir o risco de nova infecção por meio dos germes que aderem
+                            às cerdas.</p>
+                    </div>
+                </details>
+
+                <!-- 9) Limpar e guardar escova -->
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>Dicas de como limpar e guardar sua escova de dentes.</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p>A escova de dentes é um instrumento fundamental na higiene bucal, todos sabem disso. O que
+                            muitas pessoas desconhecem é que elas podem se transformar em um reservatório de
+                            micro-organismos com o potencial de transmitir doenças.<br>
+                            A maneira com que você higieniza a sua escova depois do uso e o local de armazenamento são
+                            fatores que fazem toda a diferença.
+                        </p>
+                        <p>Os cuidados que você deve ter com a sua escova:</p>
+                        <ul class="list">
+                            <li><span>•</span><span>Lave as mãos antes de escovar os dentes.</span></li>
+                            <li><span>•</span><span>Depois de usar a escova de dentes, lave-a com bastante água. E bata
+                                    para retirar o excesso de água.</span></li>
+                            <li><span>•</span><span>Pelo menos uma vez ao dia (à noite) borrife a área de cerdas com um
+                                    antisséptico bucal.</span></li>
+                            <li><span>•</span><span>Guarde-a na vertical em um porta-escova, aberto que impeça o contato
+                                    das cerdas de escovas diferentes e longe de fontes de contaminação.</span></li>
+                            <li><span>•</span><span>Se possível dentro do armário (de preferência que não seja
+                                    abafado).</span></li>
+                            <li><span>•</span><span>Trocar a escova, por uma nova pelo menos a cada três meses ou quando
+                                    estas começarem a ficar desgastadas e com cerdas abertas.</span></li>
+                            <li><span>•</span><span>Trocar de escova depois de um resfriado, dor de garganta,
+                                    etc.</span></li>
+                            <li><span>•</span><span>Para estojos de bolsa e viagem a troca.</span></li>
+                            <p>Outras recomendações dizem a respeito ao local em que você guarda sua escova:</p>
+                            <ul class="list">
+                                <li><span>•</span><span>No caso dos banheiros, mantenha a tampa do vaso sanitário
+                                        fechada quando não estiver em uso.</span></li>
+                                <li><span>•</span><span>Prefira lixeiras com tampa e acionamento de pedal.</span></li>
+                                <li><span>•</span><span>Para escovas que você usa na rua ou em viagens, a troca dessa
+                                        escova deve ser mais frequente e sempre que possível, higienizar a escova, como
+                                        recomendado acima e quando nunca guarda-la molhada.</span></li>
+                            </ul>
+                        </ul>
+                    </div>
+                </details>
+
+                <!-- 10) Prótese removível -->
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>Manutenção e cuidados com sua Prótese Removível</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p>A manipulação de uma prótese removível exige cuidados. <br>
+                            É importante cuidar das dentaduras, para que estas durem.</p>
+                        <p>Veja algumas dias a seguir:</p>
+                        <ul class="list">
+                            <li><span>•</span><span>Não deixe que as dentaduras sequem – Coloque-as em uma solução de
+                                    imersão de limpeza de dentaduras. Nunca utilize água quente, o que pode fazer com a
+                                    dentadura fique deformada.</span></li>
+                            <li><span>•</span><span>Escove as dentaduras – Escovar as dentaduras diariamente removerá os
+                                    alimentos e a placa dental, ajudando a prevenir manchas.</span></li>
+                            <li><span>•</span><span>Cuide da sua boca – Escove a gengiva, a língua e palato todas as
+                                    manhãs com uma escova de cerdas macias antes de inserir a dentadura. Isso estimula a
+                                    circulação nos tecidos e ajuda na remoção de placa.</span></li>
+                            <li><span>•</span><span>Consulte o dentista – Consulte seu dentista em caso de quebra,
+                                    corte, rachaduras ou afrouxamento da dentadura. Não tente ajustá-la por conta
+                                    própria – isso pode danificá-la de forma irreparável.</span></li>
+                            <li><span>•</span><span></span></li>
+                        </ul>
+                    </div>
+                </details>
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>Problemas que a sua má higiene pode causar</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p>A medicina não reparava muito nela e a odontologia cuidava apenas dos problemas localizados.
+                            Agora, as duas disciplinas se uniram para estudar a relação entre a saúde da boca e o que
+                            acontece no restante do organismo. E vice-versa <br>
+                            Os bons hábitos de higiene bucal previnem que as placas bacterianas se alojem nos dentes, já
+                            que, além de causarem problemas neles e na gengiva, especialistas afirmam que doenças mais
+                            graves do organismo podem estar relacionadas àquela camada também chamada de biofilme.</p>
+                        <p>Problemas que podem ser causados ou agravados pela má saúde dental incluem:</p>
+                        <ul class="list">
+                            <li><span>•</span><span>doenças cardíacas</span></li>
+                            <li><span>•</span><span>diabetes</span></li>
+                            <li><span>•</span><span>bebês prematuros e com baixo peso ao nascer</span></li>
+                            <li><span>•</span><span>doenças respiratórias.</span></li>
+                            <li><span>•</span><span></span></li>
+                        </ul>
+                    </div>
+                </details>
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>Como limpar aparelho ortodôntico fixo</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p>A instalação do aparelho ortodôntico fixo e a presença de braquetes (peças coladas nos
+                            dentes), bandas (anéis cimentados nos dentes), fios e demais acessórios fazem com que
+                            aumentem as áreas que retêm os alimentos, provocando, assim, um maior acúmulo de placa
+                            bacteriana. No entanto, um dos fatores de sucesso no tratamento ortodôntico é a higiene da
+                            boca, por isso a correta limpeza do aparelho ortodôntico é muito importante.</p>
+                        <p>Basta seguir alguns conselhos simples para manter a higiene necessária:</p>
+                        <ul class="list">
+                            <li><span>•</span><span>Escove os dentes em dois sentidos: de cima para baixo e depois de
+                                    baixo para cima. Isso ajuda a retirar partículas de comida que pode estar presas nos
+                                    bráquetes.</span></li>
+                            <li><span>•</span><span>Em seguida, escove as superfícies de mastigação.</span></li>
+                            <li><span>•</span><span>Se sentir necessidade, escove bráquetes mais sujos isoladamente.
+                                    Para isso, pode utilizar uma escova dental de um único tufo pequeno de cerdas
+                                    (escova unitufo).</span></li>
+                            <li><span>•</span><span>A escova interdental pode ser usada para limpar por baixo do fio do
+                                    aparelho, onde a escova tradicional não consegue chegar.</span></li>
+                            <li><span>•</span><span>Quem usa aparelho pode usar o passa fio, uma “agulha” de plástico
+                                    com um encaixe para o fio dental tradicional ou fio dental Super Floss da Oral B.
+                                    Assim fica mais fácil desviar do aparelho e limpar entre os dentes e a gengiva. Tome
+                                    cuidado para não forçar o fio metálico do aparelho com o fio dental. Lembre-se de
+                                    usar o fio dental duas vezes em cada espaço: na primeira na gengiva encostada em um
+                                    dente e na segunda vez entrando na gengiva encostada no dente vizinho. O limite da
+                                    profundidade é definido pela resistência da própria gengiva.</span></li>
+                            <li><span>•</span><span>Enxaguante bucal: ele é coadjuvante, mas pode ajudar a retirar a
+                                    placa bacteriana de lugares em que a escova e o fio não conseguem chega.</span></li>
+                            <p>Na sua primeira consulta, ensinamos e treinamos juntos, as técnicas de higiene bucal. Mas
+                                fique à vontade, para tirar qualquer dúvida ou dificuldade em qualquer momento do seu
+                                tratamento.</p>
+                        </ul>
+                    </div>
+                </details>
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>Dente siso sempre tem que extrair?</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p>Muitos pacientes pergutam quando é necessário extrair os seus dentes do siso. Mas será que
+                            esses dentes não possuem mesmo nenhuma função? Devem ser sempre extraídos? Para responder
+                            essas perguntas, vamos conhecer um pouquinho mais sobre esses tão falados dentes do siso.
+                            <br>
+                            Eles são popularmente conhecidos como dentes do juízo, por nascerem por volta dos 17 a 20
+                            anos de idade, e são os últimos dentes a nascer. Tecnicamente são chamados pelos dentistas
+                            de terceiros molares. No total, podemos ter quatro dentes do siso: dois superiores e dois
+                            inferiores, tanto do lado direito como do lado esquerdo. Mas há casos em que a pessoa nasce
+                            sem o “germe dental”, isto é, sem a sementinha de um ou mais dentes do siso. <br>Não muito
+                            raro, o dente não consegue erupcionar (“nascer”), ficando preso dentro do osso por falta de
+                            espaço na arcada ou por estar totalmente na posição horizontal. Nesses casos dizemos que se
+                            trata de um dente do siso incluso. Quando este dente permanece dentro do osso, pode produzir
+                            reabsorções de dentes vizinhos, dores e, em alguns casos, a formação de cistos. <br>Há outra
+                            situação onde os dentes erupcionam parcialmente e são chamados de dentes semi-inclusos.
+                            Ficam mal posicionados na arcada, provocando apinhamentos dos outros dentes e dificuldade de
+                            higienização, o que leva ao aparecimento de um tipo de inflamação gengival conhecida por
+                            Pericoronarite. Isso gera muita dor para o paciente, além de inchaço e irritação local. Em
+                            casos mais agudos, a dor pode irradiar, causando dores faciais, no ouvido, garganta e até
+                            dores de cabeça. <br>Para maiores informações, pergunte ao seu dentista para que ele avalie
+                            o posicionamento dos dentes do siso por meio de radiografias. Em muitos casos, eles podem
+                            nascer bem posicionados, auxiliando na mastigação e na digestão dos alimentos. <br>Tire as
+                            suas dúvidas e faça sempre consultas preventivas a cada seis meses com o seu dentista.
+                        </p>
+                    </div>
+                </details>
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>Adulto pode fazer tratamento com aparelho ortodôntico?</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p></p>
+                    </div>
+                </details>
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>O que causa a afta? O que fazer e como evita-lás.</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p></p>
+                    </div>
+                </details>
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>Você sabe o que é DTM?</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p></p>
+                    </div>
+                </details>
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>Preciso colocar aparelho, mas não quero ficar com sorriso metálico. Existe outra opção mais
+                            discreta?</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p></p>
+                    </div>
+                </details>
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>Entenda sobre a herpes na boca.</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p></p>
+                    </div>
+                </details>
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>Entenda sobre mau hálito.</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p></p>
+                    </div>
+                </details>
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>O que são os Implantes de Carga Imediata?</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p></p>
+                    </div>
+                </details>
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>O que é cárie de mamadeira?</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p></p>
+                    </div>
+                </details>
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>Quando escovo os dentes, a minha gengiva sangra. Por que isso acontece?</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p></p>
+                    </div>
+                </details>
+
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>Minha dentadura não encaixa mais. É possível ter uma dentadura fixa?</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p></p>
+                    </div>
+                </details>
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>Grávidas podem fazer tratamento odontológico?</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p></p>
+                    </div>
+                </details>
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>Meus dentes estão moles. Isso é normal?</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p></p>
+                    </div>
+                </details>
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>O que acontece se os problemas ortodônticos não forem tratados?</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p></p>
+                    </div>
+                </details>
+                <details class="accordion-item">
+                    <summary class="accordion-trigger">
+                        <h3>Existem alimentos que protegem dentes e genvivas?</h3>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="accordion-panel">
+                        <p></p>
+                    </div>
+                </details>
+
+
+            </div>
+        </div>
+    </section>
+
+    <section id="convenios" class="section">
+        <div class="container">
+            <h2>Convênios</h2>
+            <p class="lead">Atendemos os principais planos odontológicos e particulares.</p>
+            <ul class="convenios-grid" aria-label="Lista de convênios atendidos">
+                <li class="logo-tile">
+                    <img src="/assets/img/convenios/amil.png" alt="Amil Dental" loading="lazy" decoding="async"
+                        width="240" height="120">
+                </li>
+                <li class="logo-tile">
+                    <img src="/assets/img/convenios/bradesco.png" alt="Bradesco Dental" loading="lazy"
+                        decoding="async" width="240" height="120">
+                </li>
+                <li class="logo-tile">
+                    <img src="/assets/img/convenios/odonto _empresa.png" alt="Odonto empresa" loading="lazy"
+                        decoding="async" width="240" height="120">
+                </li>
+                <li class="logo-tile">
+                    <img src="/assets/img/convenios/sulamerica.png" alt="SulAmérica Odonto" loading="lazy"
+                        decoding="async" width="240" height="120">
+                </li>
+                <li class="logo-tile">
+                    <img src="/assets/img/convenios/unimed.png" alt="Unimed Odonto" loading="lazy" decoding="async"
+                        width="240" height="120">
+                </li>
+                <li class="logo-tile">
+                    <img src="/assets/img/convenios/odontoPrev.png" alt="OdontoPrev" loading="lazy" decoding="async"
+                        width="240" height="120">
+                </li>
+                <li class="logo-tile">
+                    <img src="/assets/img/convenios/servdonto.jpg" alt="servOdonto" loading="lazy" decoding="async"
+                        width="240" height="120">
+                </li>
+                <li class="logo-tile">
+                    <img src="/assets/img/convenios/odonto_system.png" alt="OdontoSysten" loading="lazy"
+                        decoding="async" width="240" height="120">
+                </li>
+                <li class="logo-tile">
+                    <img src="/assets/img/convenios/hapvida.png" alt="HapVida" loading="lazy" decoding="async"
+                        width="240" height="120">
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="section alt">
+        <div class="container grid grid--2">
+            <div>
+                <h2>Agende seu atendimento</h2>
+                <p class="lead">Entre em contato pelos canais abaixo. Será um prazer atender você.</p>
+                <ul class="list" role="list">
+                    <li><span>📍</span>Rua da Independência, 25 – Nazaré, Salvador-BA</li>
+                    <li><span>📞</span> <a href="tel:+5571999999999">(71) 3033-3200</a></li>
+                    <li><span>💬</span> <a href="https://wa.me/557199713200">WhatsApp: conversar agora</a></li>
+                    <li><span>✉️</span> <a href="mailto:contato@pro-odonto.com.br">contato@pro-odonto.com.br</a></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3 class="sr-only">Acesso do profissional</h3>
+                <p><strong>Área do Dentista</strong></p>
+                <p>Profissionais da clínica acessam o sistema interno com CPF.</p>
+                @if (Route::has('login'))
+                    <a href="{{ route('login') }}" class="btn btn--primary" style="margin-top:10px">Entrar no
+                        sistema</a>
+                @endif
+            </div>
+        </div>
+    </section>
+
+    <footer class="site">
+        <div class="container" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+            <div>© {{ date('Y') }} Pro-Odonto. Todos os direitos reservados.</div>
+            <div>Feito com ❤ por Layla dos Santos Nascimento.</div>
+        </div>
+    </footer>
 
 </body>
+
 </html>
