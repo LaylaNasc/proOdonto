@@ -9,8 +9,10 @@
     --ring: rgba(16, 24, 40, 0.08);
     --shadow: 0 10px 30px rgba(2, 12, 27, 0.08);
     --radius: 16px;
-    --logo-size: 52px;            /* mobile */
-    --logo-size-max: 72px;        /* desktop */
+    --logo-size: 52px; /* mobile */
+    --logo-size-max: 72px; /* desktop */
+    --tile-desktop: 210px; /* largura do card no desktop */
+    --tile-mobile: 150px; /* largura do card no mobile */
 }
 
 * {
@@ -24,6 +26,7 @@ body {
         Roboto, Helvetica, Arial, sans-serif;
     color: var(--ink);
     background: var(--bg);
+    scroll-behavior: smooth;
 }
 
 a {
@@ -153,21 +156,30 @@ header.site {
     box-shadow: 0 8px 20px rgba(26, 90, 141, 0.25);
 } */
 
-.logo img{
-  width: clamp(calc(var(--logo-size) - 8px), 7vw, var(--logo-size-max));
-  height: clamp(calc(var(--logo-size) - 8px), 7vw, var(--logo-size-max));
-  aspect-ratio: 1/1;
-  object-fit: contain;
-  display: block;
-  flex-shrink: 0;
+.logo img {
+    width: clamp(calc(var(--logo-size) - 8px), 7vw, var(--logo-size-max));
+    height: clamp(calc(var(--logo-size) - 8px), 7vw, var(--logo-size-max));
+    aspect-ratio: 1/1;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
 }
 
-@media (min-width: 1024px){
-  :root{ --logo-size: 60px; --logo-size-max: 80px; } /* ainda maior em telas grandes */
+@media (min-width: 1024px) {
+    :root {
+        --logo-size: 60px;
+        --logo-size-max: 80px;
+    } /* ainda maior em telas grandes */
 }
 
-.logo{ gap: .8rem; }
-.logo span{ font-size: clamp(1rem, 1.6vw, 1.25rem); line-height: 1; white-space: nowrap; }
+.logo {
+    gap: 0.8rem;
+}
+.logo span {
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    line-height: 1;
+    white-space: nowrap;
+}
 .nav-actions {
     display: flex;
     gap: 0.6rem;
@@ -329,198 +341,251 @@ footer.site {
 
 /* Card de diferencial com imagem de capa */
 .card--feature {
-  padding: 0;
-  overflow: hidden;
+    padding: 0;
+    overflow: hidden;
 }
 
 .card--feature .card-media {
-  /* ratio amigável para fotos horizontais */
-  aspect-ratio: 3 / 2;
-  width: 100%;
-  overflow: hidden;
-  border-bottom: 1px solid rgba(2, 12, 27, .06);
-  background:
-    linear-gradient(135deg, rgba(44,139,209,.1), rgba(26,90,141,.08));
+    /* ratio amigável para fotos horizontais */
+    aspect-ratio: 3 / 2;
+    width: 100%;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(2, 12, 27, 0.06);
+    background: linear-gradient(
+        135deg,
+        rgba(44, 139, 209, 0.1),
+        rgba(26, 90, 141, 0.08)
+    );
 }
 
 .card--feature .card-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;   /* recorte bonito sem distorcer */
-  display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* recorte bonito sem distorcer */
+    display: block;
 }
 
 .card--feature .card-body {
-  padding: 16px 18px 18px;
+    padding: 16px 18px 18px;
 }
 
 .card--feature h3 {
-  margin: 6px 0 6px;
-  font-size: 1.06rem;
+    margin: 6px 0 6px;
+    font-size: 1.06rem;
 }
 
 .card--feature p {
-  color: var(--muted);
-  margin: 0;
+    color: var(--muted);
+    margin: 0;
 }
 
 /* efeito sutil de hover só em desktop */
-@media (hover:hover) and (pointer:fine) {
-  .card--feature {
-    transition: transform .18s ease, box-shadow .18s ease;
-  }
-  .card--feature:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 36px rgba(2,12,27,.10);
-  }
+@media (hover: hover) and (pointer: fine) {
+    .card--feature {
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card--feature:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 36px rgba(2, 12, 27, 0.1);
+    }
 }
- /*fim */
+/*fim */
 
 /* sessão de tratamentos: reaproveita o estilo dos cards com imagem */
-.card--treatment { padding: 0; overflow: hidden; }
+.card--treatment {
+    padding: 0;
+    overflow: hidden;
+}
 .card--treatment .card-media {
-  aspect-ratio: 3 / 2;
-  width: 100%;
-  overflow: hidden;
-  border-bottom: 1px solid rgba(2,12,27,.06);
-  background: linear-gradient(135deg, rgba(44,139,209,.08), rgba(26,90,141,.06));
+    aspect-ratio: 3 / 2;
+    width: 100%;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(2, 12, 27, 0.06);
+    background: linear-gradient(
+        135deg,
+        rgba(44, 139, 209, 0.08),
+        rgba(26, 90, 141, 0.06)
+    );
 }
 .card--treatment .card-media img {
-  width: 100%; height: 100%; object-fit: cover; display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
-.card--treatment .card-body { padding: 16px 18px 18px; }
-.card--treatment h3 { margin: 6px 0 6px; font-size: 1.06rem; }
+.card--treatment .card-body {
+    padding: 16px 18px 18px;
+}
+.card--treatment h3 {
+    margin: 6px 0 6px;
+    font-size: 1.06rem;
+}
 
 /* Trunca textos longos e oferece 'Saiba mais' */
-.truncate{
-  line-clamp: 2;
-  /* compatibilidade WebKit/Chromium/Firefox */
-  -webkit-line-clamp: 2;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
+.truncate {
+    line-clamp: 2;
+    /* compatibilidade WebKit/Chromium/Firefox */
+    -webkit-line-clamp: 2;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
 
-  overflow: hidden;
-  color: var(--muted);
-  margin: 0;
+    overflow: hidden;
+    color: var(--muted);
+    margin: 0;
 }
 
-.more { margin-top: 8px; }
+.more {
+    margin-top: 8px;
+}
 .more > summary {
-  cursor: pointer;
-  list-style: none;
-  font-weight: 600;
-  color: var(--brand-700);
-  padding: 4px 0;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    color: var(--brand-700);
+    padding: 4px 0;
 }
-.more > summary::-webkit-details-marker { display: none; }
-.more[open] > summary { opacity: .9; }
-.more p { color: var(--muted); margin: 6px 0 0; }
+.more > summary::-webkit-details-marker {
+    display: none;
+}
+.more[open] > summary {
+    opacity: 0.9;
+}
+.more p {
+    color: var(--muted);
+    margin: 6px 0 0;
+}
 
 /* hover sutil */
-@media (hover:hover) and (pointer:fine) {
-  .card--treatment { transition: transform .18s ease, box-shadow .18s ease; }
-  .card--treatment:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(2,12,27,.10); }
+@media (hover: hover) and (pointer: fine) {
+    .card--treatment {
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card--treatment:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 36px rgba(2, 12, 27, 0.1);
+    }
 }
- /* fim */
+/* fim */
 
 /* perguntas frequentes */
 
 /* Accordion */
 .accordion {
-  display: grid;
-  gap: 14px;
+    display: grid;
+    gap: 14px;
 }
 
 .accordion-item {
-  border: 1px solid rgba(2,12,27,.06);
-  border-radius: 14px;
-  background: var(--card);
-  box-shadow: var(--shadow);
-  overflow: hidden;
+    border: 1px solid rgba(2, 12, 27, 0.06);
+    border-radius: 14px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+    overflow: hidden;
 }
 
 .accordion-trigger {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 12px;
-  padding: 16px 18px;
-  cursor: pointer;
-  list-style: none;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    cursor: pointer;
+    list-style: none;
 }
 
 .accordion-trigger h3 {
-  margin: 0;
-  font-size: 1.02rem;
+    margin: 0;
+    font-size: 1.02rem;
 }
 
 .accordion-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  display: grid;
-  place-items: center;
-  background: rgba(44,139,209,.12);
-  color: var(--brand-700);
-  border: 1px solid rgba(44,139,209,.18);
-  font-weight: 700;
-  transition: transform .2s ease;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: rgba(44, 139, 209, 0.12);
+    color: var(--brand-700);
+    border: 1px solid rgba(44, 139, 209, 0.18);
+    font-weight: 700;
+    transition: transform 0.2s ease;
 }
 
 .accordion-item[open] .accordion-icon {
-  transform: rotate(45deg); /* vira “+” em “x” */
+    transform: rotate(45deg); /* vira “+” em “x” */
 }
 
 .accordion-panel {
-  padding: 0 18px 16px 18px;
-  color: var(--muted);
+    padding: 0 18px 16px 18px;
+    color: var(--muted);
 }
 
 /* foco acessível */
 .accordion-trigger:focus {
-  outline: 2px solid var(--brand-600);
-  outline-offset: 2px;
+    outline: 2px solid var(--brand-600);
+    outline-offset: 2px;
 }
 
 /* hover sutil em desktop */
-@media (hover:hover) and (pointer:fine) {
-  .accordion-item {
-    transition: transform .18s ease, box-shadow .18s ease;
-  }
-  .accordion-item:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 36px rgba(2,12,27,.10);
-  }
+@media (hover: hover) and (pointer: fine) {
+    .accordion-item {
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .accordion-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 36px rgba(2, 12, 27, 0.1);
+    }
 }
 
+/* fim */
 
- /* fim */
+/*  Convenios  */
 
- /*  Convenios  */
-.convenios-grid {
-  --min: 140px; /* largura mínima de cada tile */
+
+/* zera bullets e espaçamentos da UL */
+.convenios-grid{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(var(--min), 1fr));
   gap: 16px;
-  align-items: stretch;
+
+  /* MOBILE: 2 colunas de largura fixa */
+  grid-template-columns: repeat(2, var(--tile-mobile));
+  justify-content: center;   /* centraliza a grade */
 }
 
-.logo-tile {
+/* DESKTOP: 4 colunas de largura fixa */
+@media (min-width: 992px){
+  .convenios-grid{
+    grid-template-columns: repeat(4, var(--tile-desktop));
+  }
+}
+
+/* CARD do convênio (o contêiner do logo) */
+.logo-tile{
   background: var(--card);
   border: 1px solid rgba(2,12,27,.06);
   border-radius: 14px;
   box-shadow: var(--shadow);
-  /* mantém proporção estável independente do logo */
-  aspect-ratio: 3 / 2;
+
+  /* altura uniforme do card */
+  aspect-ratio: 16 / 10;     /* troque para 3/2 se quiser mais alto */
+
   display: grid;
   place-items: center;
-  padding: 12px;/* respiro para logos altos */
+  padding: 12px;
 }
 
-.logo-tile img {
-  /* normaliza logos de tamanhos variados sem distorcer */
-  max-width: 80%;
-  max-height: 70%;
+/* LOGO dentro do card (se adapta a tamanhos diferentes sem distorcer) */
+.logo-tile{
+  --logo-w: 78%;
+  --logo-h: 64%;
+}
+.logo-tile img{
+  max-width: var(--logo-w);
+  max-height: var(--logo-h);
   width: auto;
   height: auto;
   object-fit: contain;
@@ -530,101 +595,158 @@ footer.site {
   opacity: .95;
 }
 
-@media (hover:hover) and (pointer:fine) {
-  .logo-tile:hover img {
-    filter: none;
-    transform: scale(1.03);
-    opacity: 1;
-  }
+@media (hover:hover) and (pointer:fine){
+  .logo-tile:hover img{ filter:none; transform:scale(1.03); opacity:1; }
 }
 
-.convenios-note {
-  display: flex;
-  gap: .6rem;
-  align-items: center;
-  margin-top: 16px;
-  flex-wrap: wrap;
-}
+/*  para casos específicos */
+.logo-tile.--boost { --logo-w: 88%; --logo-h: 80%; }  /* logo ficou pequeno */
+.logo-tile.--wide  { --logo-w: 92%; --logo-h: 56%; }  /* logo muito horizontal */
+.logo-tile.--tall  { --logo-w: 70%; --logo-h: 88%; }  /* logo muito vertical  */
+
+/* fim */
 
 /* cards de dentistas */
 .doctor-grid {
-  /* grade fluida: 2–4 colunas conforme espaço */
-  --min: 240px;
-  grid-template-columns: repeat(auto-fit, minmax(var(--min), 1fr));
+    /* grade fluida: 2–4 colunas conforme espaço */
+    --min: 240px;
+    grid-template-columns: repeat(auto-fit, minmax(var(--min), 1fr));
 }
 
 .card--doctor {
-  padding: 0;
-  overflow: hidden;
-  display: grid;
-  grid-template-rows: auto 1fr;
-  transition: transform .18s ease, box-shadow .18s ease;
+    padding: 0;
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-@media (hover:hover) and (pointer:fine) {
-  .card--doctor:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 36px rgba(2,12,27,.10);
-  }
+@media (hover: hover) and (pointer: fine) {
+    .card--doctor:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 36px rgba(2, 12, 27, 0.1);
+    }
 }
 
 .doctor-media {
-  margin: 0;
-  width: 100%;
-  /* opção A (avatar circular centralizado): */
-  aspect-ratio: 1 / 1;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, rgba(44,139,209,.10), rgba(26,90,141,.08));
-  border-bottom: 1px solid rgba(2,12,27,.06);
-  padding: 18px;
+    margin: 0;
+    width: 100%;
+    /* opção A (avatar circular centralizado): */
+    aspect-ratio: 1 / 1;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(
+        135deg,
+        rgba(44, 139, 209, 0.1),
+        rgba(26, 90, 141, 0.08)
+    );
+    border-bottom: 1px solid rgba(2, 12, 27, 0.06);
+    padding: 18px;
 }
 
 .doctor-media img {
-  width: 100%;
-  height: 100%;
-  max-width: 320px;       /* evita imagens enormes em cards estreitos */
-  max-height: 320px;
-  border-radius: 50%;     /* avatar circular */
-  object-fit: cover;      /* recorte bonito */
-  display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 320px; /* evita imagens enormes em cards estreitos */
+    max-height: 320px;
+    border-radius: 50%; /* avatar circular */
+    object-fit: cover; /* recorte bonito */
+    display: block;
 }
 
-/* opção B (foto de capa retangular). Para usar, troque o CSS acima:
-.doctor-media { aspect-ratio: 4 / 3; padding: 0; }
-.doctor-media img { border-radius: 0; max-width: none; max-height: none; width: 100%; height: 100%; }
-*/
-
 .doctor-body {
-  padding: 16px 18px 18px;
+    padding: 16px 18px 18px;
 }
 
 .doctor-name {
-  margin: 4px 0 2px;
-  font-size: 1.06rem;
+    margin: 4px 0 2px;
+    font-size: 1.06rem;
 }
 
 .doctor-cro {
-  margin: 0 0 8px;
-  font-weight: 600;
-  color: var(--brand-700);
-  font-size: .92rem;
+    margin: 0 0 8px;
+    font-weight: 600;
+    color: var(--brand-700);
+    font-size: 0.92rem;
 }
 
 .tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
 .tags li {
-  font-size: .8rem;
-  padding: .24rem .5rem;
-  border-radius: 999px;
-  background: #fff;
-  border: 1px solid rgba(2,12,27,.08);
-  color: var(--muted);
+    font-size: 0.8rem;
+    padding: 0.24rem 0.5rem;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid rgba(2, 12, 27, 0.08);
+    color: var(--muted);
 }
+
+/* acompanhamento de Prótese  */
+.status-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.status-wrap {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.status-copy {
+    padding: 20px;
+    background: linear-gradient(140deg, #e9f5ff, #ffffff 35%);
+    border-bottom: 1px solid rgba(2, 12, 27, 0.06);
+}
+
+.status-title {
+    margin: 8px 0 6px;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+}
+
+.status-cta {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.status-cta .hint {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* aparência de “desabilitado” enquanto a rota não existe */
+a[aria-disabled="true"] {
+    opacity: 0.7;
+    cursor: not-allowed;
+    pointer-events: none; /* impede clique */
+}
+
+/* contato  */
+
+.stack{ display:grid; gap:16px; }
+
+/* mapa responsivo e com canto arredondado superior integrado ao card */
+.map-card{ padding:0; overflow:hidden; }
+.map-wrap{
+  aspect-ratio: 16 / 9;   /* 4/3 se quiser mais alto */
+  width:100%; overflow:hidden;
+  border-radius: 14px 14px 0 0;
+}
+.map-wrap iframe{ width:100%; height:100%; border:0; display:block; }
+.map-actions{
+  display:flex; gap:.6rem; align-items:center;
+  padding:14px 16px 16px; flex-wrap:wrap;
+}
+
+.list{ list-style:none; padding:0; margin:0; }
+.list li{ display:flex; gap:.6rem; align-items:flex-start; }
+.list li span{ margin-top:.1rem; }

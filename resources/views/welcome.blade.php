@@ -178,30 +178,28 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Pro Odonto • Clínica Odontológica</title>
-
-    <!-- Fonte (opcional, mantém a do template Laravel) -->
+    <title>Pro Odonto</title>
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="icon" href="/assets/img/icons/icon.png" type="image/x-icon">
+
 </head>
 
 <body>
-
-    <!-- NAV -->
     <header class="site">
         <div class="container nav">
             <a href="{{ url('/') }}" class="logo" aria-label="Pro-Odonto - Início">
-                <img src="/assets/img/logoDEV.png" alt="Pro-Odonto" width="40" height="40" decoding="async"
+                <img src="/assets/img/logoOdonto.png" alt="Pro-Odonto" width="40" height="40" decoding="async"
                     fetchpriority="high">
                 {{-- <span>Pro Odonto</span> --}}
             </a>
-
             <nav class="nav-actions">
                 <a href="#tratamentos" class="btn btn--ghost">Tratamentos</a>
+                <a href="#sobre" class="btn btn--ghost">Sobre</a>
                 <a href="#equipe" class="btn btn--ghost">Equipe</a>
-                <a href="#contato" class="btn btn--ghost">Contato</a>
                 <a href="#convenios" class="btn btn--ghost">Convênios</a>
+                <a href="#contato" class="btn btn--ghost">Contato</a>
 
                 @if (Route::has('login'))
                     @auth
@@ -216,8 +214,6 @@
             </nav>
         </div>
     </header>
-
-    <!-- HERO -->
     <section class="hero">
         <div class="container hero-card">
             <div class="hero-wrap">
@@ -244,7 +240,7 @@
             </div>
         </div>
     </section>
-
+    
     <!-- DIFERENCIAIS -->
     <section class="section">
         <div class="container">
@@ -319,7 +315,7 @@
                 <div class="contact">
                     <div><strong>Endereço</strong><br /> Rua da Independência, 25 – Nazaré, Salvador-BA</div>
                     <div><strong>Telefone</strong><br /> <a href="tel:+5571999999999">(71) 3033-3200</a></div>
-                    <div><strong>WhatsApp</strong><br /> <a href="https://wa.me/557199713200">Conversar agora</a></div>
+                    <div><strong>WhatsApp</strong><br /> <a href="https://wa.me/557199713200" target="_blank" rel="noopener noreferrer">Conversar agora</a></div>
                     <div><strong>E-mail</strong><br /> <a
                             href="mailto:contato@pro-odonto.com.br">contato@pro-odonto.com.br</a></div>
                 </div>
@@ -528,10 +524,10 @@
                         </ul>
                     </div>
                 </li>
-                  <li class="card card--doctor">
+                <li class="card card--doctor">
                     <figure class="doctor-media">
-                        <img src="/assets/img/equipe/milena.jpg" alt="Dra. Milena" loading="lazy"
-                            decoding="async" width="800" height="800">
+                        <img src="/assets/img/equipe/milena.jpg" alt="Dra. Milena" loading="lazy" decoding="async"
+                            width="800" height="800">
                     </figure>
                     <div class="doctor-body">
                         <h3 class="doctor-name">Dra. Milena</h3>
@@ -544,7 +540,6 @@
             </ul>
         </div>
     </section>
-
 
     <!-- PERGUNTAS FREQUENTES -->
     <section id="faq" class="section">
@@ -560,14 +555,14 @@
                     <div class="accordion-panel">
                         <p>Faça download do manual pelo link abaixo:</p>
                         <p>
-                            <a class="btn btn--ghost" href="/assets/docs/manual-pos-operatorio.pdf" download>
+                            <a class="btn btn--ghost" href="/assets/docs/pro_odonto_manualDecuidados.pdf"  target="_blank" rel="noopener noreferrer">
                                 Manual de Cuidados Pós-Operatórios
                             </a>
                         </p>
                     </div>
                 </details>
 
-                <!-- 2) Recomendações pós-clareamento -->
+                <!-- Recomendações pós-clareamento -->
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>Recomendações pós-clareamento dentário</h3>
@@ -616,7 +611,7 @@
                     </div>
                 </details>
 
-                <!-- 3) Prevenir x remediar -->
+                <!-- Prevenir x remediar -->
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>Por que prevenir é melhor do que remediar?</h3>
@@ -650,7 +645,7 @@
                     </div>
                 </details>
 
-                <!-- 4) Clareamento enfraquece os dentes? -->
+                <!-- Clareamento enfraquece os dentes? -->
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>Clareamento enfraquece os dentes?</h3>
@@ -662,7 +657,7 @@
                     </div>
                 </details>
 
-                <!-- 5) Por que os dentes escurecem? -->
+                <!-- Por que os dentes escurecem? -->
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>Por que os dentes escurecem?</h3>
@@ -703,7 +698,7 @@
                     </div>
                 </details>
 
-                <!-- 6) Fluorose -->
+                <!-- Fluorose -->
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>O que é fluorose? E como evitá-la?</h3>
@@ -750,7 +745,7 @@
                     </div>
                 </details>
 
-                <!-- 7) Higiene bucal correta -->
+                <!-- Higiene bucal correta -->
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>Como fazer a higiene bucal certa.</h3>
@@ -797,7 +792,7 @@
                     </div>
                 </details>
 
-                <!-- 8) Quando trocar a escova -->
+                <!-- Quando trocar a escova -->
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>Quando devo trocar minha escova de dentes?</h3>
@@ -811,7 +806,7 @@
                     </div>
                 </details>
 
-                <!-- 9) Limpar e guardar escova -->
+                <!-- Limpar e guardar escova -->
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>Dicas de como limpar e guardar sua escova de dentes.</h3>
@@ -853,7 +848,7 @@
                     </div>
                 </details>
 
-                <!-- 10) Prótese removível -->
+                <!-- Prótese removível -->
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>Manutenção e cuidados com sua Prótese Removível</h3>
@@ -879,6 +874,7 @@
                         </ul>
                     </div>
                 </details>
+
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>Problemas que a sua má higiene pode causar</h3>
@@ -901,6 +897,7 @@
                         </ul>
                     </div>
                 </details>
+
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>Como limpar aparelho ortodôntico fixo</h3>
@@ -938,6 +935,7 @@
                         </ul>
                     </div>
                 </details>
+
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>Dente siso sempre tem que extrair?</h3>
@@ -969,33 +967,69 @@
                         </p>
                     </div>
                 </details>
+
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>Adulto pode fazer tratamento com aparelho ortodôntico?</h3>
                         <span class="accordion-icon" aria-hidden="true">+</span>
                     </summary>
                     <div class="accordion-panel">
-                        <p></p>
+                        <p>Sim, os pacientes que possuem desajustes na posição dos dentes ou no tamanho dos ossos da
+                            face, com consequente desarmonia muscular, devem ser submetidos ao tratamento ortodôntico,
+                            mesmo quando em idade adulta. <br>
+                            O descuido com a oclusão pode resultar em danos às estruturas de suporte dentário (gengiva e
+                            osso), dores ou ruídos na articulação e até mesmo na perda de dentes.
+                            Devemos lembrar que ano a ano cresce a expectativa de vida do brasileiro e, visto que todos
+                            esses problemas são agravados com o aumento da idade, devemos corrigi-los o quanto antes,
+                            para garantir uma velhice saudável. <br>
+                            A diferença do tratamento entre crianças e adultos é o crescimento ósseo. Na infância os
+                            resultados são mais previsíveis. Na fase adulta o movimento dos dentes deve ser mais lento e
+                            com cuidados extras no planejamento. <br>
+                            Mesmo assim, alguns adultos se sentem constrangidos em usar o sorriso "metálico". Para esses
+                            pacientes existem algumas alternativas. Uma delas é o chamado aparelho estético, com
+                            braquetes brancos, dentre outras opções mais discretas.</p>
                     </div>
                 </details>
+
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>O que causa a afta? O que fazer e como evita-lás.</h3>
                         <span class="accordion-icon" aria-hidden="true">+</span>
                     </summary>
                     <div class="accordion-panel">
-                        <p></p>
+                        <p>Sim, os pacientes que possuem desajustes na posição dos dentes ou no tamanho dos ossos da
+                            face, com consequente desarmonia muscular, devem ser submetidos ao tratamento
+                            ortodôntico,mesmo quando em idade adulta.<br>
+                            O descuido com a oclusão pode resultar em danos às estruturas de suporte dentário (gengiva e
+                            osso), dores ou ruídos na articulação e até mesmo na perda de dentes.<br>
+                            Devemos lembrar que ano a ano cresce a expectativa de vida do brasileiro e, visto que todos
+                            esses problemas são agravados com o aumento da idade, devemos corrigi-los o quanto antes,
+                            para garantir uma velhice saudável.<br> A diferença do tratamento entre crianças e adultos é
+                            o crescimento ósseo. Na infância os resultados são mais previsíveis. Na fase adulta o
+                            movimento dos dentes deve ser mais lento e com cuidados extras no planejamento.<br>
+                            Mesmo assim, alguns adultos se sentem constrangidos em usar o sorriso "metálico". Para esses
+                            pacientes existem algumas alternativas. Uma delas é o chamado aparelho estético, com
+                            braquetes brancos, dentre outras opções mais discretas.</p>
                     </div>
                 </details>
+
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>Você sabe o que é DTM?</h3>
                         <span class="accordion-icon" aria-hidden="true">+</span>
                     </summary>
                     <div class="accordion-panel">
-                        <p></p>
+                        <p>A estrutura que liga a mandíbula ao o crânio, recebe o nome de Articulação Temporomandibular
+                            (ATM). Quando essa articulação não funciona direito, estalidos (cliques) e crepitações
+                            (barulho como se existisse areia nos ouvidos) são comuns. Essas são algumas alterações que
+                            podem ser classificadas como uma DTM – Disfunção Temporo Mandibular.<br>
+                            As ATM também podem não se movimentar direito, causando limitação na abertura da boca. É
+                            preciso descobrir as possíveis causas e traçar um planejamento com posterior tratamento para
+                            suavizar ou eliminar os problemas dessa articulação. Consulte seu dentista para uma consulta
+                            de avaliação.</p>
                     </div>
                 </details>
+
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>Preciso colocar aparelho, mas não quero ficar com sorriso metálico. Existe outra opção mais
@@ -1003,52 +1037,164 @@
                         <span class="accordion-icon" aria-hidden="true">+</span>
                     </summary>
                     <div class="accordion-panel">
-                        <p></p>
+                        <p>Embora seja o mais conhecido dos Aparelhos Ortodônticos fixos, o aparelho metálico é bastante
+                            eficiente e tem oferecido uma boa alternativa para as pessoas que não priorizam a estética,
+                            e é muito usados em crianças, adolescentes e adultos. O aparelho ortodôntico tradicional,
+                            que é prateado, pequeno é utilizado para tratar a maioria dos problemas comuns da
+                            Ortodontia, e com muita eficiência.<br>
+                            Vale lembrar que cada aparelho ortodôntico tem sua indicação própria e deve ser realizada
+                            por um Especialista em Ortodontista, que saberá indicar o melhor tipo de aparelho para cada
+                            má-oclusão, sejam os metálicos ou os estéticos.<br>
+                            Os aparelhos estéticos representam uma alternativa para os pacientes que não querem ter um
+                            sorriso metálico. A maioria dos aparelhos estéticos é feita de cerâmica, o que confere a
+                            cada tipo, características únicas, que devem ser levadas em consideração na hora da
+                            escolha.<br>
+                            A Cerâmica ou Porcelana é um material bastante resistente e os braquetes raramente se
+                            descolam, quebram ou tem sua cor alterada com o tempo. No entanto, com pouca translucidez,
+                            apresentando uma coloração mais opaca.<br>
+                            A Safira apresenta um resultado estético superior ao dos outros materiais com um aspecto
+                            translúcido que deixa o aparelho mais discreto ainda. São muito resistentes ao descolamento,
+                            quebra e alteração de cor com o transcorrer do tempo.<br>
+                            Converse com seu Ortodontista, para saber a melhor opção para o seu caso.</p>
                     </div>
                 </details>
+
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>Entenda sobre a herpes na boca.</h3>
                         <span class="accordion-icon" aria-hidden="true">+</span>
                     </summary>
                     <div class="accordion-panel">
-                        <p></p>
+                        <p>O herpes labial é uma infecção da boca e dos lábios provocada por um vírus chamado Herpes
+                            simplex vírus tipo 1. As suas lesões são típicas e se caracterizam por pequenas bolhas
+                            agrupadas que surgem no lábio do paciente infectado. Essas bolhas são dolorosas e se rompem
+                            após alguns dias, deixando pequenas crostas em seu lugar. <br>
+                            As crises de herpes labial costumam durar menos de 7 dias e são recorrentes, reaparecendo
+                            sempre que o sistema imunológico do paciente sofre algum estresse. Enquanto houver bolhas, o
+                            paciente permanece sendo contagioso. Quando todas as lesões secam e viram crostas, a chance
+                            do paciente infectar alguém se reduz bastante, apesar de não se tornar totalmente nula.
+                            Mesmo na fase assintomática, alguns pacientes continuam a apresentar amostras do vírus na
+                            sua cavidade oral, servindo como fonte de propagação do vírus. <br>
+                            O Herpes simplex vírus tipo 1 pode acometer outras regiões da pele, os olhos, o fígado e até
+                            o sistema nervosos central, mas na imensa maioria dos casos, ele fica mesmo restrito à
+                            região da boca. <br>
+                            Os tratamentos existentes até o momento conseguem tratar as crises de herpes simples, mas
+                            são incapazes de atacar o “santuário” do vírus no gânglio nervoso de forma a eliminá-lo de
+                            vez do organismo. O objetivo do tratamento é abreviar as crises e aliviar as dores. Os
+                            antivirais, medicamentos por via oral são mais efetivos que as pomadas ou cremes. <br>
+                            O ideal é procurar um médico e conversar com ele sobre o seu caso.</p>
                     </div>
                 </details>
+
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>Entenda sobre mau hálito.</h3>
                         <span class="accordion-icon" aria-hidden="true">+</span>
                     </summary>
                     <div class="accordion-panel">
-                        <p></p>
+                        <p>A maioria das pessoas não sabe que tem Halitose (o famosos, mau hálito). Alguns estudos
+                            mostram que o número de pessoas com mau hálito chega a 50% da população adulta. Entre as
+                            causas do mau hálito estão certos alimentos, condições de saúde e hábitos pessoais. Em
+                            muitos casos, uma higiene dentária apropriada pode resolver o problema. <br>
+                            Se as técnicas simples de higiene bucal não derem resultado, é aconselhável que você
+                            consulte seu médico ou dentista para assegurar-se de que a causa do mau hálito não seja um
+                            problema mais sério.</p>
+                        <p>Mas algumas dicas podem ajudar:</p>
+                        <ul class="list">
+                            <li><span>•</span><span>Uma boa higienização da boca, com uso do fio-dental é necessária.
+                                    Realize diariamente, após as refeições. Não se esqueça de escovar a língua.</span>
+                            </li>
+                            <li><span>•</span><span>Faça refeições regulares, se possível, a cada 4 horas, dando
+                                    preferência a alimentos fibrosos, que estimulam a produção de saliva.
+                                </span></li>
+                            <li><span>•</span><span>Tomar bastante água. No mínimo, 2 litros de água por dia. (Aumenta a
+                                    produção de saliva e hidrata o organismo.</span></li>
+                            <li><span>•</span><span></span>Não utilize enxaguantes bucais com álcool, pois ressecam a
+                                boca.</li>
+                            <li><span>•</span><span>Evite o consumo excessivo de alimentos que possam alterar o odor do
+                                    hálito (alimentos odoríferos), alimentos com alto teor de proteína e gordura animal
+                                    (salame, mortadela, etc.); alimentos com alto teor de enxofre (repolho, couve flor,
+                                    etc., além de alho e cebola crus ou em excesso).</span></li>
+                            <li><span>•</span><span>Evitar o consumo excessivo de café e de bebidas alcoólicas,
+                                    especialmente se estiver estressado (a) ou ansioso.</span></li>
+                        </ul>
                     </div>
                 </details>
+
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>O que são os Implantes de Carga Imediata?</h3>
                         <span class="accordion-icon" aria-hidden="true">+</span>
                     </summary>
                     <div class="accordion-panel">
-                        <p></p>
+                        <p>Quando instalamos o implante dentário na arcada do paciente, precisamos aguardar um pouco
+                            para que ele se integre ao osso. Ocorre quando as células ósseas presentes no osso,
+                            agregam-se ao redor do implante, formando uma matriz óssea, que calcifica e adere-se à
+                            superfície do mesmo. Uma vez integrado ao osso, podemos fixar um dente artificial (Prótese)
+                            sobre o Implante, reestabelecendo assim, a função mastigatória e a estética. <br>
+                            Acontece que esse processo de integração óssea leva um certo tempo para acontecer. Em torno
+                            de 6 meses para implantes na maxila (arcada superior) e 4 meses para mandíbula. <br>
+                            A técnica para a instalação Implante com Carga Imediata pode ser realizada quando a
+                            quantidade a qualidade óssea estão normais e também quando os hábitos oclusais são
+                            favoráveis a realização desse procedimento. O uso da “carga imediata” depende da avaliação
+                            do Implantodontista e também das condições da arcada dentária do paciente.</p>
                     </div>
                 </details>
+
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>O que é cárie de mamadeira?</h3>
                         <span class="accordion-icon" aria-hidden="true">+</span>
                     </summary>
                     <div class="accordion-panel">
-                        <p></p>
+                        <p>A persistência na amamentação, seja ela natural ou artificial durante a madrugada, com grande
+                            frequência e sem qualquer tipo de higiene, pode acarretar a chamada cárie de mamadeira ou
+                            cárie rampante. É uma cárie aguda, agressiva, de evolução rápida e que provoca muita
+                            sensibilidade (dor), podendo causar a destruição dos dentes de leite em um curto espaço de
+                            tempo. É uma doença que pode afetar a criança no primeiro ano de vida. <br>
+                            A causa desse tipo de cárie acontece da seguinte maneira: quando a criança adormece, o
+                            número e a frequência das deglutições diminuem assim como o fluxo salivar, responsável por
+                            banhar e proteger os dentes das bactérias. A associação desses elementos mais o tempo longo
+                            em que a criança permanece dormindo, são suficientes para o enfraquecimento das superfícies
+                            dentais. <br>
+                            Para evitar a cárie de mamadeira os pais, se possível, não devem oferecer o leitinho da
+                            madrugada ou antes de dormir. Esse é o momento de descanso da criança, ela não precisa
+                            mamar; neste caso, ela estará sendo induzida a um hábito vicioso e nocivo, que poderá
+                            prejudicar seus dentes (mesmo que sejam poucos), principalmente se for adicionado açúcar,
+                            achocolatado ou mel. <br>
+                            A limpeza da boca deve ser feita após cada mamada, seja ela no peito ou na mamadeira, com
+                            gaze ou fralda embebida em água filtrada ou outra solução a ser prescrita pelo
+                            Odontopediatra, caso a criança ainda não tenha os dentinhos. Atualmente, é preconizado o
+                            início da escovação, com escova de dente, logo após o aparecimento dos primeiros dentinhos.
+                            Para o bebê, a escova indicada, embora tenhamos poucas opções no mercado nacional, é uma
+                            escova extra-macia. <br>
+                            Converse com o Odontopediatra para entender melhor sobre essa doença e poder evitá-la que
+                            ela ocorra.</p>
                     </div>
                 </details>
+
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>Quando escovo os dentes, a minha gengiva sangra. Por que isso acontece?</h3>
                         <span class="accordion-icon" aria-hidden="true">+</span>
                     </summary>
                     <div class="accordion-panel">
-                        <p></p>
+                        <p>Sorriso bonito é sinal de saúde e autoestima elevada. Está mais que comprovado o seu poder
+                            nas relações profissionais e pessoais, por isso a importância em cuidar tanto da nossa boca.
+                            <br>
+                            Mas se você tem notado um sangramento na gengiva durante sua higiene, atenção! Isso é sinal
+                            de uma gengivite. Por ser uma inflamação, a gengivite é causada pela presença da bactéria na
+                            gengiva causando sangramento. Se a escovação está deficiente esse acúmulo de placa
+                            bacteriana na superfície do dente vai causar o problema. Não dê espaço para essa inimiga
+                            bucal e previna-se. <br>
+                            Assim como para evitar qualquer problema bucal é necessário higiene bucal correta e diária,
+                            com a gengivite não é diferente. É a sua limpeza que vai impedir que os sintomas apareçam na
+                            sua boca. <br>
+                            No caso de pessoas que fazem tratamento de gengivite mais generalizada devem ir ao
+                            consultório do seu dentista com mais frequência, e não apenas de 6 em 6 meses como é
+                            indicado para visitas de rotina. O dentista fará uma limpeza de toda placa dental, raspagem
+                            sub e supragengival e, ainda, dará dicas de como deve ser feita a correta higiene com fio
+                            dental e escovação e o determinará o tempo certo do seu retorno.</p>
                     </div>
                 </details>
 
@@ -1058,51 +1204,135 @@
                         <span class="accordion-icon" aria-hidden="true">+</span>
                     </summary>
                     <div class="accordion-panel">
-                        <p></p>
+                        <p>Como sabemos, a população está ficando cada vez mais idosa, consequentemente alguns problemas
+                            de saúde, como a bucal, têm aumentado. A perda total dos dentes por alguma razão, acompanha
+                            este aumento. <br>
+                            É de conhecimento também, que com o passar dos anos, as próteses totais (dentaduras),
+                            substitutas dos dentes perdidos, começam a ficar instáveis, e não mais cumprem a função
+                            correta da mastigação, levando o indivíduo a uma subnutrição, e em alguns casos, ao
+                            afastamento do convívio social, muito importante nessa fase, causando até depressão. <br>
+                            Hoje quando o paciente já se encontra na situação de extrações dos dentes restantes, já é
+                            indicado implantes para sustentar uma prótese dentária. Os pacientes que possuem próteses
+                            dentárias totais a algum tempo, são orientados a trocá-las por prótese sobre implantes,
+                            também dependendo das condições gerais dos mesmos. <br>
+                            A estabilidade e segurança das Próteses Totais sobre Implantes (dentaduras fixas),
+                            propiciará uma condição de melhor alimentação, devolverá sua auto-estima e o colocará de
+                            volta ao convívio social para fazer o que gosta com saúde. <br>
+                            Converse com o seu dentista para avaliar as possibilidades para seu caso.</p>
                     </div>
                 </details>
+
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>Grávidas podem fazer tratamento odontológico?</h3>
                         <span class="accordion-icon" aria-hidden="true">+</span>
                     </summary>
                     <div class="accordion-panel">
-                        <p></p>
+                        <p>Já é conhecida a importância do pré-natal na área médica, valorizando a gestação quanto aos
+                            cuidados da mãe e do bebê. Da mesma maneira, na Odontologia, a abordagem da criança a partir
+                            da gestação se tornou incontestável e aumentam as chances do bebê ter saúde bucal. Este
+                            cuidado possibilita que a grávida tenha uma microbiota compatível com saúde, diminuindo as
+                            chances de transmissão vertical de microrganimos patogênicos da mãe para a criança. <br>A maior
+                            dificuldade do pré-natal odontológico advém das crenças negativas que decorrem da associação
+                            entre gravidez e visita ao Dentista, sendo a principal causa o medo de que o tratamento
+                            odontológico possa ser perigoso ou prejudicial ao feto. Isto não é verdade, e é exatamente
+                            por estar grávida que a mulher precisa dos cuidados do dentista. <br>
+                            A gestante deve receber tratamento odontológico em qualquer período gestacional, embora o
+                            segundo trimestre seja o momento mais oportuno, pois, nesta fase, a gestante se encontra num
+                            período de maior estabilidade. <br>
+                            Está provado em estudos que a periodontite na paciente gestante pode causar danos no
+                            processo de gestação, como um parto prematuro, o nascimento de um bebê abaixo do peso e até
+                            mesmo pré-eclâmpsia.</p>
                     </div>
                 </details>
+
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>Meus dentes estão moles. Isso é normal?</h3>
                         <span class="accordion-icon" aria-hidden="true">+</span>
                     </summary>
                     <div class="accordion-panel">
-                        <p></p>
+                        <p>O dente mole em adultos é um sintoma de diversas condições bucais, mas em geral é causado por
+                            doenças da gengiva. Por isso, é necessário consultar um dentista para o tratamento adequado.
+                            <br>
+                            Existem diversos problemas bucais que podem ter o dente mole como sintoma. <br>
+                        <p>Conheça alguns deles:</p>
+                        <p><strong>Trauma Oral</strong> </p>
+                        Quando você é vítima de algum acidente e bate a boca, é possível que os ligamentos periodontais
+                        que mantém as raízes dos dentes em seus devidos lugares estiquem. Cada dente possui milhares
+                        desses ligamentos ao redor da raiz dos dentes, como se fossem molas ao redor de um trampolim.
+                        Basta que eles se estiquem para que você comece a sentir o dente mole.<br>
+                        <p><strong>Bruxismo</strong></p>
+                        Esse é outro problema capaz de causar mobilidade nos dente. Quem tem bruxismo, durante a noite,
+                        dorme com os dentes cerrados, e muitas vezes acaba movendo-os, raspando uns nos outros. Esses
+                        movimentos involuntários que você faz durante a noite também podem afetar os ligamentos e as
+                        raízes dos dentes. O resultado é que, ao acordar, talvez você sinta que algum de seus dentes
+                        está mole, além de dores na musculatura da face, dentre outros sintomas. <br>
+                        <p><strong>Periodontite</strong></p>
+                        A periodontite ocorre quando a placa bacteriana começa a se desenvolver abaixo da linha da
+                        gengiva, deixando-a suscetível a uma infecção. E, se essa infecção não for tratada, ela pode
+                        evoluir e até mesmo destruir o tecido da gengiva, danificando os ligamentos periodontais e, por
+                        consequência, causando dentes moles.<br>
+                        É importante buscar ajuda profissional sempre que sentir seus dentes moles. <br>
+                        Dependendo da causa, se não for tratada adequadamente é capaz de ocasionar, até mesmo, a
+                        necessidade de extração do dente.</p>
                     </div>
                 </details>
+
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>O que acontece se os problemas ortodônticos não forem tratados?</h3>
                         <span class="accordion-icon" aria-hidden="true">+</span>
                     </summary>
                     <div class="accordion-panel">
-                        <p></p>
+                        <p>Dentes mal posicionados podem facilitar o aparecimentos de cáries e de doenças periodontais
+                            (problemas na gengiva, perda óssea em volta dos dentes), devido a dificuldade de uma boa
+                            higienização quando não há um bom alinhamento. <br>
+                            Dentes protuídos(para frente) são mais propensos a traumas e fraturas. <br>
+                            Dentes desalinhados podem prejudicara autoestima do individuo. Dores musculares, dores na
+                            face e outros problemas funcionais podem ocorrer devido à falta de tratamento ortodôntico.
+                        </p>
                     </div>
                 </details>
+
                 <details class="accordion-item">
                     <summary class="accordion-trigger">
                         <h3>Existem alimentos que protegem dentes e genvivas?</h3>
                         <span class="accordion-icon" aria-hidden="true">+</span>
                     </summary>
                     <div class="accordion-panel">
-                        <p></p>
+                        <p>Para ter os dentes saudáveis, escova, pasta de dente e fio dental são indispensáveis, mas
+                            existem outros aliados que podem te auxiliar no dia a dia. <br>
+                        <p>Conheça aqui alguns importantes para a sua saúde bucal:</p> <br>
+                        <p><strong>Alimentos fibrosos</strong></p>
+                        A mastigação de alimentos ricos em fibras, além de contribuir para a saúde gastrointestinal, tem
+                        a capacidade de promover a autolimpeza dos dentes, evitando a formação de placa bacteriana, a
+                        causadora de cáries e gengivite. Além disso, frutas como maçã e pêra podem substituir doces bem
+                        açucarados, os principais responsáveis pelas cáries. <br>
+                        <p><strong>Alimentos ricos em Vitamina C</strong></p>
+                        A vitamina C diminui o sangramento das gengivas e diminuição da massa óssea, o que pode levar a
+                        perda dos dentes. Mas é bom não exagerar no consumo de alimentos muito ácidos – como a laranja e
+                        o abacaxi, ricos em vitamina C, que em excesso aumentam a chance de desmineralização e deixam o
+                        dente mais poroso. <br>
+                        <p><strong>Leite e derivados</strong></p>
+                        O cálcio presente no leite e derivados dele é essencial para garantir ossos fortes e saudáveis.
+                        E o mesmo vale para os dentes. O nutriente é parte da composição dos dentes e, em níveis
+                        adequados, garante uma boa saúde a eles, principalmente durante a sua formação. Mas esses
+                        alimentos não são a única fonte de cálcio. Folhas verdes escuras, como a couve, podem compensar
+                        essa demanda, especialmente para quem não gosta ou não tolera a lactose. <br>
+                        <p><strong>Água</strong></p>
+                        O consumo de água é importante para eliminar detritos, açúcares e ácidos. Além disso, a água das
+                        grandes cidades é fluoretada, que reforça a resistência do esmalte do dente. Quando ingerido
+                        durante a formação dos dentes, o flúor torna os dentes muito mais resistentes à cárie por toda a
+                        vida. <br>
+                        Insira estes alimentos em sua dieta e colabore com a manutenção da sua saúde bucal!</p>
                     </div>
                 </details>
-
-
             </div>
         </div>
     </section>
 
+    {{-- CONVÊNIO --}}
     <section id="convenios" class="section">
         <div class="container">
             <h2>Convênios</h2>
@@ -1116,8 +1346,8 @@
                     <img src="/assets/img/convenios/bradesco.png" alt="Bradesco Dental" loading="lazy"
                         decoding="async" width="240" height="120">
                 </li>
-                <li class="logo-tile">
-                    <img src="/assets/img/convenios/odonto _empresa.png" alt="Odonto empresa" loading="lazy"
+                <li class="logo-tile --boost">
+                    <img src="/assets/img/convenios/odonto_empresa.png" alt="Odonto empresa" loading="lazy"
                         decoding="async" width="240" height="120">
                 </li>
                 <li class="logo-tile">
@@ -1133,10 +1363,6 @@
                         width="240" height="120">
                 </li>
                 <li class="logo-tile">
-                    <img src="/assets/img/convenios/servdonto.jpg" alt="servOdonto" loading="lazy" decoding="async"
-                        width="240" height="120">
-                </li>
-                <li class="logo-tile">
                     <img src="/assets/img/convenios/odonto_system.png" alt="OdontoSysten" loading="lazy"
                         decoding="async" width="240" height="120">
                 </li>
@@ -1148,6 +1374,42 @@
         </div>
     </section>
 
+    {{-- AREA DO PACIENTE --}}
+    <section id="autorizacao-protese" class="section alt">
+        <div class="container">
+            <h2>Acompanhamento de Prótese</h2>
+            <p class="lead">Se sua prótese estiver aguardando autorização do convênio, você pode acompanhar o
+                andamento por aqui.</p>
+
+            <article class="card status-card">
+                <div class="status-wrap">
+                    <div class="status-copy">
+                        <span class="badge">Em breve</span>
+                        <h3 class="status-title">Veja o status da sua autorização</h3>
+                        <p>Informe seus dados e acompanhe a análise do convênio, prazos e atualizações.</p>
+                        <ul class="list">
+                            <li><span>•</span><span>Requer: Número do <strong>CPF</strong>.</span></li>
+                            <li><span>•</span><span>Veja também se sua prótese já chegou do laboratório.</span></li>
+                        </ul>
+
+                        <div class="status-cta">
+                            <a class="btn btn--primary" href="" aria-disabled="true" title="Em breve">
+                                Acompanhar minha autorização
+                            </a>
+                            {{-- <span class="hint">Rota ainda não implementada.</span> --}}
+                        </div>
+                    </div>
+
+                    <!--  -->
+                    <div class="status-media only-desktop">
+                        <img src="/assets/img/ilustracoes/autorizacao-protese.png" alt="" role="presentation"
+                            loading="lazy" decoding="async">
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
     <!-- CONTATO -->
     <section id="contato" class="section alt">
         <div class="container grid grid--2">
@@ -1156,31 +1418,50 @@
                 <p class="lead">Entre em contato pelos canais abaixo. Será um prazer atender você.</p>
                 <ul class="list" role="list">
                     <li><span>📍</span>Rua da Independência, 25 – Nazaré, Salvador-BA</li>
-                    <li><span>📞</span> <a href="tel:+5571999999999">(71) 3033-3200</a></li>
-                    <li><span>💬</span> <a href="https://wa.me/557199713200">WhatsApp: conversar agora</a></li>
+                    <li><span>📞</span> <a href="tel:+557130333200">(71) 3033-3200</a></li>
+                    <li><span>💬</span> <a href="https://wa.me/557199713200" target="_blank" rel="noopener">WhatsApp:
+                            conversar agora</a></li>
                     <li><span>✉️</span> <a href="mailto:contato@pro-odonto.com.br">contato@pro-odonto.com.br</a></li>
                 </ul>
             </div>
+            <div class="stack">
+                <article class="card map-card">
+                    <h3 class="sr-only">Localização no mapa</h3>
+                    <div class="map-wrap">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3518.322637432277!2d-38.51381542358728!3d-12.9799691272989!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x71604ebd168d959%3A0x787f42c7f7110cf3!2sCl%C3%ADnica%20Odontol%C3%B3gica%20Pr%C3%B3%20Odonto%20Ltda!5e1!3m2!1spt-BR!2sbr!4v1761228569618!5m2!1spt-BR!2sbr"
+                            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                    <div class="map-actions">
+                        <a class="btn btn--primary"
+                            href="https://www.google.com/maps/dir/?api=1&destination=Cl%C3%ADnica%20Odontol%C3%B3gica%20Pr%C3%B3%20Odonto%20Ltda%2C%20R.%20da%20Independ%C3%AAncia%2C%2025%20-%20Nazar%C3%A9%2C%20Salvador%20-%20BA"
+                            target="_blank" rel="noopener">Traçar rota</a>
+                        <a class="btn btn--ghost"
+                            href="https://www.google.com/maps/place/Cl%C3%ADnica%20Odontol%C3%B3gica%20Pr%C3%B3%20Odonto%20Ltda%2C%20R.%20da%20Independ%C3%AAncia%2C%2025%20-%20Nazar%C3%A9%2C%20Salvador%20-%20BA"
+                            target="_blank" rel="noopener">Abrir no Google Maps</a>
+                    </div>
+                </article>
 
-            <div class="card">
-                <h3 class="sr-only">Acesso do profissional</h3>
-                <p><strong>Área do Dentista</strong></p>
-                <p>Profissionais da clínica acessam o sistema interno com CPF.</p>
-                @if (Route::has('login'))
-                    <a href="{{ route('login') }}" class="btn btn--primary" style="margin-top:10px">Entrar no
-                        sistema</a>
-                @endif
+                {{-- <article class="card">
+                    <h3 class="sr-only">Acesso do profissional</h3>
+                    <p><strong>Área do Dentista</strong></p>
+                    <p>Profissionais da clínica acessam o sistema interno com CPF.</p>
+                    @if (Route::has('login'))
+                        <a href="{{ route('login') }}" class="btn btn--primary" style="margin-top:10px">Entrar no
+                            sistema</a>
+                    @endif
+                </article> --}}
             </div>
         </div>
     </section>
 
+    {{-- FOOTER --}}
     <footer class="site">
         <div class="container" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;">
             <div>© {{ date('Y') }} Pro-Odonto. Todos os direitos reservados.</div>
             <div>Feito com ❤ por Layla dos Santos Nascimento.</div>
         </div>
     </footer>
-
 </body>
-
 </html>
