@@ -1,7 +1,10 @@
 <x-layout pageTitle="Login" :fullScreen="true">
+    <a href="{{ url()->previous() }}" class="back-button">
+        <i class="fas fa-arrow-left"></i>
+    </a>
     <div class="login-container">
         <div class="brand-section">
-            <div class="brand-logo">PRO-ODONTO</div>
+            <div class="brand-logo">PRÓ ODONTO</div>
             <div class="brand-subtitle">Clínica Odontológica</div>
             <div class="brand-icon">
                 <i class="fas fa-tooth"></i>
@@ -53,7 +56,7 @@
             </form>
 
             <div class="footer">
-                &copy; {{ date('Y') }} PRO-ODONTO. Todos os direitos reservados.
+                &copy; {{ date('Y') }} PRÓ ODONTO. Todos os direitos reservados.
             </div>
         </div>
     </div>
