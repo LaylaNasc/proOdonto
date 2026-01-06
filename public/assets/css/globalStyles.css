@@ -8,15 +8,15 @@
 
 /* Definindo as cores de forma global */
 :root {
-    --default-blue: #006CB5;
+    --default-blue: #006cb5;
     --dark-blue: #003960;
-    --secondary-blue: #0B9DFF;
-    --light-blue: #60BFFF;
-    --gray-1: #EAECEE;
-    --light-gray: #FCFCFC;
+    --secondary-blue: #0b9dff;
+    --light-blue: #60bfff;
+    --gray-1: #eaecee;
+    --light-gray: #fcfcfc;
     --text-dark: #212529;
-    --alerta: #B5A300;
-    --sucesso: #6CB500;
+    --alerta: #b5a300;
+    --sucesso: #6cb500;
     --sucesso-dark: #447402;
     --erro: #b54900;
     --erro-dark: #632501;
@@ -31,10 +31,9 @@
 
     --caption-orange: #ffb347;
     --caption-picton-blue: #4dc3ff;
-    --caption-mindaro: #BFD641;
+    --caption-mindaro: #bfd641;
     --caption-coral: #ff7f7f;
     --caption-aquamarine: #7fffd4;
-
 }
 
 .badge-primary {
@@ -77,11 +76,9 @@
     background-color: var(--caption-mindaro);
 }
 
-
 .badge-brown {
     background-color: var(--caption-brown);
 }
-
 
 .badge-aquamarine {
     background-color: var(--caption-aquamarine);
@@ -93,19 +90,14 @@
 
 body {
     background-color: var(--gray-1);
-    display: flex;
-    flex-direction: column;
-    height: 100%;
     min-height: 100vh;
-    height: auto;
-    padding-top: 69px;
 }
+
 @media (max-width: 1000px) {
     body {
         height: 100%;
     }
 }
-
 
 /* Estilos das fontes INÍCIO*/
 h1 {
@@ -172,7 +164,6 @@ h5 {
         line-height: 24px;
     }
 }
-
 
 /* .footer {
     background-color: var();

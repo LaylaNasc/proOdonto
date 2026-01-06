@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Models\Role;
 
 class User extends Authenticatable
 {
@@ -19,7 +19,10 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'cpf',
+        'cro_uf',
         'email',
+        'telefone',
+        'ativo',
         'password',
     ];
 
@@ -46,8 +49,39 @@ class User extends Authenticatable
         ];
     }
 
+    public function scopeAtivos($query)
+    {
+        return $query->where('ativo', true);
+    }
+
     public function setCpfAttribute($value): void
     {
         $this->attributes['cpf'] = preg_replace('/\D+/', '', (string) $value);
     }
+
+    public function roles()
+    {
+        return $this->belongsToMany(Role::class, 'role_user'); // ajuste o nome da pivot se for outro
+    }
+
+    public function hasRole(string $role): bool
+    {
+        return $this->roles()->where('nome', $role)->exists();
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->hasRole('admin');
+    }
+
+    public function isDentista(): bool
+    {
+        return $this->hasRole('dentista');
+    }
+
+    public function isRecepcao(): bool
+    {
+        return $this->hasRole('recepcao');
+    }
+
 }
