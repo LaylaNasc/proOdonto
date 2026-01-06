@@ -9,8 +9,6 @@
     <div class="py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="user-management-container">
-
-                {{-- Header da tabela --}}
                 <div class="table-header flex items-center justify-between gap-3 flex-wrap">
                     <div class="flex-1 max-w-md w-full">
                         <div class="relative">
@@ -20,7 +18,6 @@
                             </span>
                         </div>
                     </div>
-
                     <div class="flex-shrink-0">
                         <a href="{{ route('usuarios.create') }}"
                             class="btn-primary inline-flex items-center gap-2 justify-center">
@@ -29,8 +26,6 @@
                         </a>
                     </div>
                 </div>
-
-                {{-- Tabela --}}
                 <div class="overflow-x-auto">
                     <table class="user-table">
                         <thead>
@@ -43,31 +38,24 @@
                                 <th class="actions-col-header">Ações</th>
                             </tr>
                         </thead>
-
                         <tbody>
                             @forelse ($usuarios as $usuario)
                                 <tr>
-
-                                    {{-- Nome --}}
                                     <td>
                                         <span class="font-medium text-gray-900">
                                             {{ $usuario->name }}
                                         </span>
                                     </td>
-
-                                    {{-- Contato --}}
                                     <td>
                                         @if ($usuario->telefone)
                                             <span class="text-sm text-gray-500 flex items-center gap-2">
                                                 <i class="fa-solid fa-phone"></i>
-                                                {{ $usuario->telefone }}
+                                                {{ $usuario->telefone_formatado ?? '-' }}
                                             </span>
                                         @else
                                             <span class="text-gray-400 text-sm">—</span>
                                         @endif
                                     </td>
-
-                                    {{-- Perfis --}}
                                     <td>
                                         <div class="flex flex-wrap gap-1">
                                             @foreach ($usuario->roles as $role)
@@ -77,8 +65,6 @@
                                             @endforeach
                                         </div>
                                     </td>
-
-                                    {{-- Situação --}}
                                     <td>
                                         @if ($usuario->ativo)
                                             <span class="badge badge-green">
@@ -92,16 +78,12 @@
                                             </span>
                                         @endif
                                     </td>
-
-                                    {{-- Email --}}
                                     <td>
                                         <div class="flex items-center gap-2">
                                             <i class="fa-solid fa-envelope text-gray-400 text-xs"></i>
                                             {{ $usuario->email }}
                                         </div>
                                     </td>
-
-                                    {{-- AÇÕES --}}
                                     <td class="actions-col-cell">
                                         <div class="actions-buttons">
                                             <a href="{{ route('usuarios.edit', $usuario->id) }}"
@@ -109,7 +91,6 @@
                                                 <i class="fa-regular fa-pen-to-square"></i>
                                                 Editar
                                             </a>
-
                                             @if ($usuario->ativo)
                                                 <form action="{{ route('usuarios.inativar', $usuario->id) }}"
                                                     method="POST" class="inline">
@@ -150,7 +131,6 @@
                         </tbody>
                     </table>
                 </div>
-
                 {{-- Paginação --}}
                 @if (method_exists($usuarios, 'links'))
                     <div class="px-4 sm:px-6 py-3 border-t border-gray-100 bg-gray-50">
@@ -161,5 +141,4 @@
             </div>
         </div>
     </div>
-
 </x-app-layout>

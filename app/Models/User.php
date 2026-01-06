@@ -83,5 +83,21 @@ class User extends Authenticatable
     {
         return $this->hasRole('recepcao');
     }
+    
+    public function getTelefoneFormatadoAttribute(): ?string
+    {
+        if (! $this->telefone) return null;
 
+        $digits = preg_replace('/\D+/', '', $this->telefone);
+
+        if (strlen($digits) === 11) {
+            return preg_replace('/(\d{2})(\d{5})(\d{4})/', '($1) $2-$3', $digits);
+        }
+
+        if (strlen($digits) === 10) {
+            return preg_replace('/(\d{2})(\d{4})(\d{4})/', '($1) $2-$3', $digits);
+        }
+
+        return $this->telefone;
+    }
 }

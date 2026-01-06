@@ -16,12 +16,11 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     {{-- Bootstrap + seus estilos --}}
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
-          rel="stylesheet" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        crossorigin="anonymous">
     <link rel="stylesheet" href="{{ asset('assets/css/globalStyles.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-          rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 </head>
 
 <body class="font-sans antialiased">
@@ -64,13 +63,15 @@
     </div>
 
     {{-- Scr ipts Bootstrap / jQuery --}}
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
-            crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous">
+    </script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+    <script src="{{ asset('assets/js/mascaras.js') }}"></script>
 
     {{-- Toggle de tema claro/escuro --}}
     <script>
-        (function () {
+        (function() {
             const body = document.body;
             const storedTheme = localStorage.getItem('proodonto-theme');
 
@@ -83,25 +84,30 @@
 
             // estado inicial do ícone
             if (body.getAttribute('data-theme') === 'dark') {
-                btn.innerHTML = '<i class="fa-regular fa-sun me-1"></i><span class="d-none d-lg-inline">Modo claro</span>';
+                btn.innerHTML =
+                    '<i class="fa-regular fa-sun me-1"></i><span class="d-none d-lg-inline">Modo claro</span>';
             } else {
-                btn.innerHTML = '<i class="fa-regular fa-moon me-1"></i><span class="d-none d-lg-inline">Modo escuro</span>';
+                btn.innerHTML =
+                    '<i class="fa-regular fa-moon me-1"></i><span class="d-none d-lg-inline">Modo escuro</span>';
             }
 
-            btn.addEventListener('click', function () {
+            btn.addEventListener('click', function() {
                 const isDark = body.getAttribute('data-theme') === 'dark';
 
                 if (isDark) {
                     body.removeAttribute('data-theme');
                     localStorage.setItem('proodonto-theme', 'light');
-                    this.innerHTML = '<i class="fa-regular fa-moon me-1"></i><span class="d-none d-lg-inline">Modo escuro</span>';
+                    this.innerHTML =
+                        '<i class="fa-regular fa-moon me-1"></i><span class="d-none d-lg-inline">Modo escuro</span>';
                 } else {
                     body.setAttribute('data-theme', 'dark');
                     localStorage.setItem('proodonto-theme', 'dark');
-                    this.innerHTML = '<i class="fa-regular fa-sun me-1"></i><span class="d-none d-lg-inline">Modo claro</span>';
+                    this.innerHTML =
+                        '<i class="fa-regular fa-sun me-1"></i><span class="d-none d-lg-inline">Modo claro</span>';
                 }
             });
         })();
     </script>
 </body>
+
 </html>

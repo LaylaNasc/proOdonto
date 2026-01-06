@@ -35,9 +35,11 @@ class UserService
     public function atualizar(int $id, array $dados): User
     {
         $user = $this->users->find($id);
+        if (! $user) abort(404, 'Usuário não encontrado.');
 
-        if (! $user) {
-            abort(404, 'Usuário não encontrado.');
+        if ($user->isAdmin()) {
+            $dados['ativo'] = true;
+            unset($dados['roles']);
         }
 
         if (empty($dados['password'])) {
@@ -45,9 +47,11 @@ class UserService
         } else {
             $dados['password'] = Hash::make($dados['password']);
         }
+        unset($dados['password_confirmation']);
 
         return $this->users->update($user, $dados);
     }
+
 
     public function ativar(int $id): User
     {

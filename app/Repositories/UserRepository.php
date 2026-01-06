@@ -12,6 +12,10 @@ class UserRepository implements UserRepositoryInterface
     public function paginate(int $perPage = 10): LengthAwarePaginator
     {
         return User::with('roles')->orderBy('name')->paginate($perPage);
+        // return User::with('roles')
+        // ->whereDoesntHave('roles', fn ($q) => $q->where('nome', 'admin'))
+        // ->orderBy('name')
+        // ->paginate($perPage);
     }
 
     public function find(int $id): ?User

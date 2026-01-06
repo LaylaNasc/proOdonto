@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Auth\StoreUserRequest;
+use App\Http\Requests\Auth\UpdateUserRequest;
 use App\Services\UserService;
 use App\Models\Role;
 use Illuminate\Http\Request;
@@ -38,7 +40,7 @@ class UserController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreUserRequest $request)
     {
         $this->userService->criar($request->validated());
 
@@ -67,13 +69,14 @@ class UserController extends Controller
             abort(404);
         }
 
-        return view('admin.usuarios.admin.edit', compact('usuario', 'roles'));
+        $isAdminEditado = $usuario->isAdmin();
+        return view('admin.usuarios.admin.edit', compact('usuario', 'roles', 'isAdminEditado'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateUserRequest $request, string $id)
     {
         $this->userService->atualizar($id, $request->validated());
 

@@ -24,22 +24,18 @@ class UpdateUserRequest extends FormRequest
 
     public function rules(): array
     {
-        $userId = $this->route('user');
-
         return [
             'name'      => ['required', 'string', 'max:255'],
             'cpf'       => [
                 'required',
                 'string',
                 'size:11',
-                Rule::unique('users', 'cpf')->ignore($userId),
             ],
             'cro_uf'    => ['nullable', 'string', 'max:20'],
             'email'     => [
                 'nullable',
                 'email',
                 'max:255',
-                Rule::unique('users', 'email')->ignore($userId),
             ],
             'telefone'  => ['nullable', 'string', 'max:20'],
             'password'  => ['nullable', 'string', 'min:8', 'confirmed'],
@@ -49,5 +45,24 @@ class UpdateUserRequest extends FormRequest
 
             'ativo'     => ['nullable', 'boolean'],
         ];
+    }
+
+
+    protected function prepareForValidation(): void
+    {
+        $id = (int) ($this->route('usuario') ?? $this->route('usuarios') ?? $this->route('id') ?? 0);
+        $user = User::with('roles')->find($id);
+
+        if ($user && $user->isAdmin()) {
+            $this->merge([
+                'ativo' => 1,
+                'roles' => $user->roles->pluck('id')->toArray(),
+            ]);
+        }
+
+        $this->merge([
+        'cpf' => $this->cpf ? preg_replace('/\D/', '', $this->cpf) : null,
+        'telefone' => $this->telefone ? preg_replace('/\D/', '', $this->telefone) : null,
+    ]);
     }
 }

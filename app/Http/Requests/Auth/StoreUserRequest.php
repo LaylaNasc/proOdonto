@@ -45,4 +45,13 @@ class StoreUserRequest extends FormRequest
             'ativo'     => ['nullable', 'boolean'],
         ];
     }
+
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'cpf' => $this->cpf ? preg_replace('/\D/', '', $this->cpf) : null,
+            'telefone' => $this->telefone ? preg_replace('/\D/', '', $this->telefone) : null,
+        ]);
+    }
+
 }
