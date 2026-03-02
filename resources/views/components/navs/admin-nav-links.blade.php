@@ -32,8 +32,18 @@
                     </a>
                     <ul class="dropdown-menu">
                         <li>
-                            <a class="dropdown-item p-medium" href="{{ route('usuarios.index')}}">
+                            <a class="dropdown-item p-medium" href="{{ route('usuarios.index') }}">
                                 Gerenciar Usuários
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item p-medium" href="{{ route('convenios.index') }}">
+                                Gerenciar Convênios
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item p-medium" href="">
+                                Gerenciar Pacientes
                             </a>
                         </li>
                     </ul>

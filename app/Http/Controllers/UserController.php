@@ -7,7 +7,6 @@ use App\Http\Requests\Auth\StoreUserRequest;
 use App\Http\Requests\Auth\UpdateUserRequest;
 use App\Services\UserService;
 use App\Models\Role;
-use Illuminate\Http\Request;
 
 class UserController extends Controller
 {

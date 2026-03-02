@@ -54,10 +54,6 @@
 
                 <button type="submit" class="login-button">Entrar</button>
             </form>
-
-            <div class="footer">
-                &copy; {{ date('Y') }} PRÓ ODONTO. Todos os direitos reservados.
-            </div>
         </div>
     </div>
 </x-layout>

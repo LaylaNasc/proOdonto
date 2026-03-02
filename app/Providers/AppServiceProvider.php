@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use App\Repositories\Contratos\ConvenioRepositoryInterface;
 use App\Repositories\Contratos\UserRepositoryInterface;
+use App\Repositories\ConvenioRepository;
 use App\Repositories\UserRepository;
 use App\Services\NavRenderService;
 use App\Strategies\Nav\AdminNavStrategy;
@@ -19,6 +21,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(UserRepositoryInterface::class, UserRepository::class);
+        $this->app->bind(ConvenioRepositoryInterface::class, ConvenioRepository::class);
         $this->app->singleton(NavRenderService::class, function ($app) {
             return new NavRenderService([
                 $app->make(AdminNavStrategy::class),
