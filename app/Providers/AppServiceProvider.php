@@ -7,6 +7,8 @@ use App\Repositories\Contratos\UserRepositoryInterface;
 use App\Repositories\ConvenioRepository;
 use App\Repositories\UserRepository;
 use App\Services\NavRenderService;
+use App\Services\RedirectService;
+use App\Strategies\DentistaRedirectStrategy;
 use App\Strategies\Nav\AdminNavStrategy;
 use App\Strategies\Nav\DentistaNavStrategy;
 use App\Strategies\Nav\RecepcaoNavStrategy;
@@ -22,6 +24,12 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->bind(UserRepositoryInterface::class, UserRepository::class);
         $this->app->bind(ConvenioRepositoryInterface::class, ConvenioRepository::class);
+        $this->app->singleton(RedirectService::class, function ($app) {
+            return new RedirectService([
+                $app->make(DentistaRedirectStrategy::class),
+            ]);
+        });
+
         $this->app->singleton(NavRenderService::class, function ($app) {
             return new NavRenderService([
                 $app->make(AdminNavStrategy::class),

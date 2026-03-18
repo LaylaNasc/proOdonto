@@ -104,4 +104,5 @@ class UserController extends Controller
             ->route('usuarios.index')
             ->with('success', 'Usuário inativado com sucesso.');
     }
+
 }
