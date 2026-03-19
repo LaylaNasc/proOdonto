@@ -29,7 +29,7 @@
                     </a>
                     <ul class="dropdown-menu">
                         <li>
-                            <a class="dropdown-item p-medium" href="">
+                            <a class="dropdown-item p-medium" href="{{ route('pacientes.index')}}">
                                 Gerenciar Pacientes
                             </a>
                         </li>

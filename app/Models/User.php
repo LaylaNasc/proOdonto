@@ -83,7 +83,7 @@ class User extends Authenticatable
     {
         return $this->hasRole('recepcao');
     }
-    
+
     public function getTelefoneFormatadoAttribute(): ?string
     {
         if (! $this->telefone) return null;
@@ -99,5 +99,22 @@ class User extends Authenticatable
         }
 
         return $this->telefone;
+    }
+
+    public function pacientes()
+    {
+        return $this->belongsToMany(
+            Paciente::class,
+            'dentista_paciente',
+            'dentista_id',
+            'paciente_id'
+        )->withTimestamps();
+    }
+
+    public function scopeDentistas($query)
+    {
+        return $query->whereHas('roles', function ($q) {
+            $q->whereRaw('LOWER(nome) = ?', ['dentista']);
+        });
     }
 }

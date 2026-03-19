@@ -31,10 +31,25 @@ class Convenio extends Model
         if (!$q) return $query;
 
         return $query->where(function (Builder $sub) use ($q) {
-             $sub->where('nome', 'like', "%{$q}%")
+            $sub->where('nome', 'like', "%{$q}%")
                 ->orWhere('ans_registro', 'like', "%{$q}%")
                 ->orWhere('telefone', 'like', "%{$q}%")
                 ->orWhere('email', 'like', "%{$q}%");
         });
+    }
+
+    public function pacientes()
+    {
+        return $this->belongsToMany(
+            Paciente::class,
+            'paciente_convenios',
+            'convenio_id',
+            'paciente_id'
+        )->withPivot([
+            'numero_carteira',
+            'validade',
+            'plano',
+            'status',
+        ])->withTimestamps();
     }
 }

@@ -16,7 +16,6 @@ return new class extends Migration
             $table->foreignId('paciente_id')->constrained()->cascadeOnDelete();
             $table->foreignId('convenio_id')->constrained()->cascadeOnDelete();
             $table->string('numero_carteira')->nullable();
-            $table->date('validade')->nullable();
             $table->string('plano')->nullable(); // aqui é a categoria do convênio
             $table->string('status')->default('ATIVO');
             $table->timestamps();
@@ -30,7 +29,5 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('paciente_convenios');
-        Schema::dropIfExists('convenios');
-        Schema::dropIfExists('pacientes');
     }
 };

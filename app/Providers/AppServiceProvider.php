@@ -3,8 +3,10 @@
 namespace App\Providers;
 
 use App\Repositories\Contratos\ConvenioRepositoryInterface;
+use App\Repositories\Contratos\PacienteRepositoryInterface;
 use App\Repositories\Contratos\UserRepositoryInterface;
 use App\Repositories\ConvenioRepository;
+use App\Repositories\PacienteRepository;
 use App\Repositories\UserRepository;
 use App\Services\NavRenderService;
 use App\Services\RedirectService;
@@ -24,6 +26,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->bind(UserRepositoryInterface::class, UserRepository::class);
         $this->app->bind(ConvenioRepositoryInterface::class, ConvenioRepository::class);
+        $this->app->bind(PacienteRepositoryInterface::class, PacienteRepository::class);
         $this->app->singleton(RedirectService::class, function ($app) {
             return new RedirectService([
                 $app->make(DentistaRedirectStrategy::class),

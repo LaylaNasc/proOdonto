@@ -3,6 +3,7 @@
 use App\Http\Controllers\ConvenioController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DentistaController;
+use App\Http\Controllers\PacienteController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -16,6 +17,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/dentista/dashboard', [DentistaController::class, 'index'])
         ->name('dentista.dashboard');
+    Route::resource('pacientes', PacienteController::class)->except(['show', 'destroy']);
 });
 
 Route::middleware('auth')->group(function () {
