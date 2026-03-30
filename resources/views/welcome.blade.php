@@ -240,7 +240,7 @@
             </div>
         </div>
     </section>
-    
+
     <!-- DIFERENCIAIS -->
     <section class="section">
         <div class="container">
@@ -443,7 +443,7 @@
                 <!-- Dra. Ana -->
                 <li class="card card--doctor">
                     <figure class="doctor-media">
-                        <img src="/assets/img/equipe/ana-carolina.jpg" alt="Dra. Ana Carolina Souza Santana"
+                        <img src="/assets/img/dentistas/ana-carolina.jpg" alt="Dra. Ana Carolina Souza Santana"
                             loading="lazy" decoding="async" width="800" height="800">
                     </figure>
                     <div class="doctor-body">
@@ -461,7 +461,7 @@
                 <!-- Dr. Raul -->
                 <li class="card card--doctor">
                     <figure class="doctor-media">
-                        <img src="/assets/img/equipe/raul-peleteiro.jpg" alt="Dr. Raul Peleteiro Del Rio"
+                        <img src="/assets/img/dentistas/raul-peleteiro.png" alt="Dr. Raul Peleteiro Del Rio"
                             loading="lazy" decoding="async" width="800" height="800">
                     </figure>
                     <div class="doctor-body">
@@ -495,7 +495,7 @@
                 <!-- Dra. Lilian -->
                 <li class="card card--doctor">
                     <figure class="doctor-media">
-                        <img src="/assets/img/equipe/lilian.jpg" alt="Dra. Lilian Alvarenga" loading="lazy"
+                        <img src="/assets/img/dentistas/lilian.png" alt="Dra. Lilian Alvarenga" loading="lazy"
                             decoding="async" width="800" height="800">
                     </figure>
                     <div class="doctor-body">
@@ -510,7 +510,7 @@
                 </li>
                 <li class="card card--doctor">
                     <figure class="doctor-media">
-                        <img src="/assets/img/equipe/ana.jpg" alt="Dra. Ana Carolina Matos" loading="lazy"
+                        <img src="/assets/img/dentistas/ana.png" alt="Dra. Ana Carolina Matos" loading="lazy"
                             decoding="async" width="800" height="800">
                     </figure>
                     <div class="doctor-body">
@@ -526,7 +526,7 @@
                 </li>
                 <li class="card card--doctor">
                     <figure class="doctor-media">
-                        <img src="/assets/img/equipe/milena.jpg" alt="Dra. Milena" loading="lazy" decoding="async"
+                        <img src="/assets/img/dentistas/milena.png" alt="Dra. Milena" loading="lazy" decoding="async"
                             width="800" height="800">
                     </figure>
                     <div class="doctor-body">

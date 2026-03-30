@@ -126,36 +126,6 @@ header.site {
     padding: 14px 0;
 }
 
-/* .logo {
-    display: flex;
-    gap: 0.6rem;
-    align-items: center;
-    font-weight: 800;
-    color: var(--brand-700);
-    letter-spacing: 0.3px;
-}
-
-.logo img {
-    width: clamp(28px, 5vw, 40px);
-    height: clamp(28px, 5vw, 40px);
-    aspect-ratio: 1/1;
-    object-fit: contain;
-    display: block;
-    flex-shrink: 0;
-}
-
-.logo-mark {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, var(--brand-600), var(--brand-700));
-    display: grid;
-    place-items: center;
-    color: #fff;
-    font-weight: 800;
-    box-shadow: 0 8px 20px rgba(26, 90, 141, 0.25);
-} */
-
 .logo img {
     width: clamp(calc(var(--logo-size) - 8px), 7vw, var(--logo-size-max));
     height: clamp(calc(var(--logo-size) - 8px), 7vw, var(--logo-size-max));
@@ -169,7 +139,7 @@ header.site {
     :root {
         --logo-size: 60px;
         --logo-size-max: 80px;
-    } /* ainda maior em telas grandes */
+    } 
 }
 
 .logo {
